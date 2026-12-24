@@ -33,8 +33,13 @@
  #reader #trialPlay{margin-right:6px}
  #reader button{word-break:normal}
  }
+ #reader #showVideo{border:0;border-block:1px solid var(--rule);text-align:left;background:transparent;color:var(--green);font-size:14px;width:100%;text-decoration:underline;padding:5px 0}
+ #reader #showVideo:hover{background:#ffefc4}
+ #reader #quick{white-space:nowrap}
+ #reader #direct,#reader .hearLink{cursor:pointer}
+ #reader #soundLine #status{min-width:0}
  </style>
-<section id="legacy"><h1>Claude 設定読本</h1><p>音声付き動画を直接開けます。続きから再開するには、最新の Safari や Chrome でこのページを開いてください。</p><a href="narrated/1.mp4">第1話　文字を大きくする ↗</a><a href="narrated/2.mp4">第2話　日本語で音声入力する ↗</a><a href="narrated/3.mp4">第3話　利用枠と追加費用を確認する ↗</a><a href="narrated/4.mp4">第4話　いつもの指示を覚えてもらう ↗</a><a href="narrated/5.mp4">第5話　Gmail などの連携を確認する ↗</a><a href="narrated/6.mp4">第6話　朝のタスクの通知を見直す ↗</a><a href="narrated/7.mp4">第7話　ブラウザ操作の許可を絞る ↗</a><a href="narrated/8.mp4">第8話　スマホで作業を引き継ぐ ↗</a><a href="narrated/9.mp4">第9話　並行作業と権限を管理する ↗</a></section><header><img id="cover" alt="歯車を載せたClawd"><div id="brand"><h1>Claude 設定読本</h1><div id="edition">Windows版・非公式　全9話／36手順</div></div><div id="slip">FIELD NOTES　07<br><span>2026.12.24　改訂版</span></div><button id="pin" class="clean">ホーム画面に追加</button></header><p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
+<section id="legacy"><h1>Claude 設定読本</h1><p>音声付き動画を直接開けます。続きから再開するには、最新の Safari や Chrome でこのページを開いてください。</p><a href="narrated/1.mp4">第1話　文字を大きくする ↗</a><a href="narrated/2.mp4">第2話　日本語で音声入力する ↗</a><a href="narrated/3.mp4">第3話　利用枠と追加費用を確認する ↗</a><a href="narrated/4.mp4">第4話　いつもの指示を覚えてもらう ↗</a><a href="narrated/5.mp4">第5話　Gmail などの連携を確認する ↗</a><a href="narrated/6.mp4">第6話　朝のタスクの通知を見直す ↗</a><a href="narrated/7.mp4">第7話　ブラウザ操作の許可を絞る ↗</a><a href="narrated/8.mp4">第8話　スマホで作業を引き継ぐ ↗</a><a href="narrated/9.mp4">第9話　並行作業と権限を管理する ↗</a></section><header><img id="cover" alt="歯車を載せたClawd"><div id="brand"><h1>Claude 設定読本</h1><div id="edition">Windows版・非公式　全9話／36手順</div></div><div id="slip">FIELD NOTES　08<br><span>2026.12.24　改訂版</span></div><button id="pin" class="clean">ホーム画面に追加</button></header><p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
 <div id="resumeBanner" hidden><b id="returnText"></b><button id="returnLast">続きから</button></div>
 <div id="spread">
 <aside><div class="cap">目次　／　全9話</div><div id="index"></div><div id="bookStats"></div><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
@@ -43,8 +48,8 @@
 <select id="phone" aria-label="レッスンを選択"></select><h2 id="topic"></h2>
 <p id="goals"></p>
 <div id="transport"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings">声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
-<div id="soundLine"><p role="status" id="status">「音声を聞く」で、この回の最後まで再生します。</p><button id="quick">音が出ない？</button></div>
-<div id="bar"><button id="prev">‹ 戻る</button><span id="pos"></span><button id="next">次へ ›</button></div>
+<div id="soundLine"><p role="status" id="status">「音声を聞く」を押すと、この回の最後まで再生します。</p><button id="quick">音が出ない？</button></div>
+<button id="showVideo" hidden>静止画で表示中　▶ 動画を表示する</button><div id="bar"><button id="prev">‹ 戻る</button><span id="pos"></span><button id="next">次へ ›</button></div>
 <h2 id="focus" tabindex="-1"></h2>
 <div id="map" hidden><span>左のメニュー<br><b>左下の名前</b></span>→<span>歯車の<br><b>設定</b></span>→<span>左側の<br><b>外観</b></span></div>
 <div id="still"><div id="diagram" hidden></div>
@@ -57,7 +62,7 @@
 <div id="saveRow"><p id="saveState" role="status"></p><button class="dark" id="saveFast">記録を保存</button></div>
 </main></div>
 <div id="foot"><button class="clean" id="checkHere">この端末で動作チェック</button><b>Windows版 Claude の非公式ガイド</b>　画面撮影 2026年12月23日 ／ 改訂 12月24日<br>スマホで見ながらPCで試せます。この教材から設定の変更や購入はできません。プラン、組織の管理設定、アプリの版により項目や名称が異なります。
-<details><summary>使い方・音が出ないとき</summary>標準の声は全9話共通です。動画だけを開く場合は、動画プレーヤーの再生ボタンを押してください。別画面で見た分は自動保存されません。通信が遅いときや端末で動きを減らす設定をしているときは画面例で学べます。<br>手順の移動だけでは音は出ません。「音声を聞く」または「字幕で進む」を押すと、この回の最後まで自動で進みます。途中で止めた場合は、その手順の先頭から再生できます。<br>音が出ない場合は、端末の音量・出力先を確認し、「声の設定」で別の声を選んで再生してください。アプリ内でうまくいかない場合は Safari や Chrome でもお試しください。</details>
+<details><summary>使い方・音が出ないとき</summary>標準の声は全9話共通です。秒数は通常の速さで動画を見た場合の目安です。静止画のときは「動画を表示する」で切り替えられます。動画だけを開く場合は、動画プレーヤーの再生ボタンを押してください。別画面で見た分は自動保存されません。通信が遅いときや端末で動きを減らす設定をしているときは画面例で学べます。<br>手順の移動だけでは音は出ません。「音声を聞く」または「字幕で進む」を押すと、この回の最後まで自動で進みます。途中で止めた場合は、その手順の先頭から再生できます。<br>音が出ない場合は、端末の音量・出力先を確認し、「声の設定」で別の声を選んで再生してください。アプリ内でうまくいかない場合は Safari や Chrome でもお試しください。</details>
 <details><summary>公式ヘルプ・変更点・不具合の連絡方法</summary>
 <a href="https://support.claude.com/ja/" target="_blank" rel="noopener noreferrer">Claude ヘルプ</a>
 <a href="https://support.claude.com/ja/articles/12429409" target="_blank" rel="noopener noreferrer">使用クレジット</a>
@@ -164,7 +169,7 @@ function refresh(){
  const k=Math.floor(p/4);
  rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?'✓':'';$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
  $('phone').value=String(k);$('progress').textContent=done.length+' / 9 完了';$('bookStats').textContent='学習済み　'+done.length+' / 9 話';
- $('lessonInfo').textContent=names[group(k)]+'　全4手順・目安 '+durs[k]+'分';
+ $('lessonInfo').textContent=names[group(k)]+'　全4手順・動画 '+Math.round(cuts[k][4])+'秒';
  const on=marks.includes(p);$('mark').textContent=on?'★ 外す':'☆ しおり';$('mark').setAttribute('aria-label',on?'しおりを外す':'しおりを付ける');$('mark').setAttribute('aria-pressed',String(on));
  $('code').textContent='再開番号 '+id(p);
  saveLabel();
@@ -233,7 +238,7 @@ function playRecorded(rate,cur){
  const valid=()=>cur()&&stamp===replayId;
  const failed=()=>{
   if(!valid())return;
-  stop();status('動画を読み込めません。「動画で開く」か「字幕で進む」をお試しください。',true)
+  stop();status('動画を読み込めません。下の「第'+((p>>2)+1)+'話を動画で開く」か「字幕で進む」をお試しください。',true)
  };
  const watchMedia=()=>{clearTimeout(mpWatch);mpWatch=setTimeout(failed,16000)};
  const align=()=>{
@@ -312,8 +317,18 @@ function filmStart(pos,rate,seconds,gate){
  mpWatch=setTimeout(()=>{if(!shown)failed()},5500);setSpeed();const a=clip.play();if(a&&a.catch)a.catch(failed);
  }catch(e){failed()}
 }
-$('toggleFilm').checked=shouldFilm()&&load('-draw')!=='no';
-$('toggleFilm').onchange=()=>{put('-draw',$('toggleFilm').checked?'yes':'no');if(!$('toggleFilm').checked)filmOff()};
+const savedFilm=load('-draw');
+ $('toggleFilm').checked=savedFilm==='yes'||(!savedFilm&&shouldFilm());
+ function filmOption(){ $('showVideo').hidden=$('toggleFilm').checked||!filmOK }
+ filmOption();
+ $('showVideo').onclick=()=>{
+  $('toggleFilm').checked=true;$('toggleFilm').onchange();
+  if(mode==='sound'&&recorded){
+   if(clip.onplaying&&clip.readyState>=2&&!clip.paused)clip.onplaying();
+  }else if(mode){play(mode)}
+  else status('動画を表示します。「音声を聞く」か「字幕で進む」を押してください。')
+ };
+$('toggleFilm').onchange=()=>{filmOption();put('-draw',$('toggleFilm').checked?'yes':'no');if(!$('toggleFilm').checked)filmOff()};
 $('larger').onclick=()=>{
  if(!$('photo').hidden){$('photo').click();return}
  stop('この手順の図を表示しています。音声や字幕で再開できます。');
@@ -491,7 +506,7 @@ function checkNow(){openBox('deviceCheck');trialTools()}
 function heard(yes){
  endTrial();$('trialAnswers').hidden=true;
  resultLine(yes?'日本語の音声が聞こえました。':'音が出ないときは本体のメディア音量とイヤホンの接続を確認してください。');
- testStatus(yes?'':'「声の設定」で声を変えるか、字幕でも学べます。');
+ testStatus(yes?'':'「試聴用の音声を直接開く」でも試せます。「声の設定」で端末の声も選べます。');
  put('-qa-audio',yes?'yes':'no')
 }
 $('trialYes').onclick=()=>heard(true);$('trialNo').onclick=()=>heard(false);
