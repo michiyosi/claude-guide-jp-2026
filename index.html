@@ -433,6 +433,39 @@ body:has(dialog[open]){overflow:hidden}
  .large #transport{grid-template-columns:1fr}
 }
 @media(prefers-contrast:more){#tocOpen{border-width:3px}}
+#brand p b{display:none}
+#transcript{border:1px solid #62697b;border-radius:6px;margin:16px 0 0}
+#transcript summary{padding:12px 14px;color:var(--blue);line-height:1.6}
+#reading{padding:0 16px 16px}
+#reading h3{margin:14px 0 5px;line-height:1.6;font-size:1.06rem;border-top:1px solid var(--line);padding-top:12px}
+#reading h3:first-child{margin:0}
+#reading p{line-height:1.9}
+#reading b{color:var(--blue);margin-right:.65em;white-space:nowrap}
+#fontSize:last-child,#tools #fontSize:has(+[hidden]){grid-column:1/-1}
+#reader #tocOpen{flex-wrap:nowrap}
+#tocAction,#bookStats{overflow-wrap:normal}
+@media(max-width:560px){
+ #brand p b{display:inline}
+ #mast #brand p{font-size:.92rem;margin-top:7px}
+ #mast h1{font-size:8.9vw}
+ #mast #burst{bottom:-2%;width:58%}
+ #burst span{font-size:2.9vw}
+ .large #tocOpen .glyph{display:none}
+ #tocOpen #bookStats{margin-right:8px;padding-left:5px}
+ #tocOpen #tocAction{flex:none}
+ #reading{padding:0 12px 12px}
+ #transcript summary{padding:11px}
+}
+@media(max-width:382px){
+ #mast #brand p{font-size:.88rem}
+ .large #tocOpen{padding:8px}
+ .large #bookStats{font-size:.8rem}
+}
+@media(max-width:319px){
+ #tocOpen #tocAction{flex:auto}
+ #tocOpen #bookStats{display:none}
+ #mast #brand p{display:none}
+}
 @media print{#reader #spread aside{display:none}}
 
 </style></head><body><div lang="ja" id="reader">
@@ -443,7 +476,7 @@ body:has(dialog[open]){overflow:hidden}
  <div id="brand">
   <div id="edition"><span><span lang="en">WINDOWS</span>版</span><i></i><b>非公式ガイド</b></div>
   <h1><span lang="en">Claude</span> <b>設定読本</b></h1>
-  <p><span>音声と画面で学ぶ、</span><wbr>基本の設定から仕事の活用まで。</p>
+  <p><span>音声と画面で学ぶ、基本の設定から仕事の活用まで。</span><b>音声と画面で学べます</b></p>
  </div>
  <div class="jacket">
    <div class="dots"></div>
@@ -475,7 +508,7 @@ body:has(dialog[open]){overflow:hidden}
 <button id="photo" aria-haspopup="dialog" aria-label="画面写真を拡大する" aria-describedby="focus zoomlabel"><img id="pic" alt=""></button>
 <span id="zoomlabel">画面例　／　写真を押すと拡大</span>
 </div><div id="frame" hidden><video id="movie" aria-hidden="true" tabindex="-1" playsinline muted preload="none" aria-label="設定の手順を示す字幕付き動画"></video><button id="larger" class="clean">止めて画面例を見る</button></div><p id="cue"></p><p id="tip"></p>
-<a id="direct" target="_blank" rel="noopener noreferrer"></a><div id="steps" role="group" aria-label="手順を選択"></div>
+<a id="direct" target="_blank" rel="noopener noreferrer"></a><div id="steps" role="group" aria-label="手順を選択"></div><details id="transcript"><summary>この回の音声を文章で読む</summary><div id="reading"></div></details>
 <section id="check" hidden><div class="cap">確認問題</div><h3 id="question"></h3><div id="answers"></div><p id="message" role="status"></p><p id="after"></p><button id="finish" class="dark" hidden>確認して完了</button></section>
 <div id="strip"><button id="mark">☆ しおり</button><b id="code"></b><button id="resume" aria-haspopup="dialog">番号で再開</button></div>
 <div id="saveRow"><p id="saveState" role="status"></p><button class="dark" id="saveFast" aria-haspopup="dialog">記録を保存</button></div>
@@ -587,7 +620,7 @@ for(let j=0;j<4;j++)stepBtns.push(node($('steps'),'button','手順 '+(j+1),()=>g
 function refresh(){
  const k=Math.floor(p/4);
  rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?(i===k?'▶ 済':'済'):(i===k?'▶':'');ticks[i].setAttribute('aria-hidden','true');b.setAttribute('aria-label','0'+(i+1)+' '+data[i][0]+(yes?' 完了済み':''));$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
- $('phone').value=String(k);$('progress').textContent=done.length+' / 9 完了';$('bookStats').textContent='学習済み　'+done.length+' / 9 話';
+ $('phone').value=String(k);$('progress').textContent=done.length+' / 9 完了';$('bookStats').textContent=done.length+' / 9 話完了';
  $('level').textContent=names[group(k)];$('lesson').setAttribute('data-level',String(group(k)));$('lessonInfo').textContent='全4手順';$('duration').textContent='動画 '+Math.round(cuts[k][4])+'秒';
  const on=marks.includes(p);$('mark').textContent=on?'★ しおりを外す':'☆ しおり';$('mark').setAttribute('aria-label',$('mark').textContent+(on?'':'を付ける'));$('mark').setAttribute('aria-pressed',String(on));
  $('code').textContent='再開番号 '+id(p);
@@ -629,8 +662,21 @@ if(complete){
  const target=$('after').querySelector('button')||(finishing?$('finish'):$('answers').querySelector('button'));if(target)target.focus({preventScroll:true})
  };
 }
+let readEpisode=-1;
+function showReading(i){
+ if(readEpisode===i)return;
+ readEpisode=i;
+ const wrap=$('reading');
+ clearAndAdd(wrap);
+ $('transcript').open=false;
+ for(let j=0;j<4;j++){
+  const h=node(wrap,'h3','');
+  node(h,'b','手順 '+(j+1));node(h,'span',id(4*i+j)==='82'?'スマホの「Code」で同じ作業を開く':data[i][6][j]);
+  node(wrap,'p',notes[4*i+j][0]);
+ }
+}
 function show(q){
- if(!safe(q))return;p=q;directLink(q);const s=q%4,i=Math.floor(q/4),l=data[i];
+ if(!safe(q))return;p=q;directLink(q);const s=q%4,i=Math.floor(q/4),l=data[i];showReading(i);
  clearAndAdd($('topic'));node($('topic'),'i','0'+(i+1));node($('topic'),'span',l[0]);$('topic').setAttribute('aria-label','第'+(i+1)+'話　'+l[0]);$('lesson').setAttribute('data-episode',String(i+1));$('goals').textContent=goals[i];$('focus').textContent=id(q)==='82'?'スマホの「Code」で同じ作業を開く':l[6][s];$('cue').textContent=notes[q][0];$('tip').textContent=notes[q][1];draw(q);
  $('pos').textContent='手順 '+(s+1)+' / 4';$('now').setAttribute('data-at',String(s+1));$('next').textContent=s===3?'次の話 ›':'次へ ›';$('prev').textContent=s===0&&q?'‹ 前の話':'‹ 戻る';$('prev').disabled=q===0;$('next').disabled=q===35;
  stepBtns.forEach((b,j)=>selected(b,j===s));$('check').hidden=s!==3;if(s===3)test(i);refresh()
