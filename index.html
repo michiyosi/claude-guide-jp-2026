@@ -15,8 +15,8 @@
 @media(max-width:380px){#reader #pin{max-width:70px}#reader #speed{font-size:13px}}@media(max-width:354px){#reader #transport{grid-template-columns:1.4fr 1fr 1fr}#reader #speed{grid-column:1/4;grid-row:2;font-size:16px}#reader #cover{width:44px;height:44px}#reader #pin{max-width:60px}}
 @media(max-height:470px){dialog{height:96dvh;max-height:96dvh}#reader dialog .head{padding:4px 10px}#reader dialog .pad{padding-top:8px}}
 
-#frame{margin-top:8px;text-align:right}#reader #frame[hidden]{display:block!important;opacity:0;pointer-events:none;position:absolute;width:2px;height:2px;overflow:hidden}#reader #frame[hidden] #larger{display:none}#reader #movie{display:block;width:100%;aspect-ratio:16/9;max-height:56vh;object-fit:contain;background:#fbf8ee;border:1px solid var(--rule)}#reader #larger{font-size:13px;text-decoration:underline;border:none;padding:3px 2px;min-height:38px;color:var(--green)}#reader #toggleRow{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#reader #toggleFilm{width:20px;min-height:20px;height:20px;accent-color:var(--green)}#reader #frame:not([hidden])+#cue{font-size:17px;margin-top:0}#reader #trialAnswers[hidden]{display:none!important}</style>
-<header><img id="cover" alt="歯車を載せたClawd"><div id="brand"><h1>Claude 設定読本</h1><div id="edition">Windows版・非公式　全9話／36手順</div></div><div id="slip">FIELD NOTES　05<br><span>2026.12.24　改訂版</span></div><button id="pin" class="clean">ホーム画面に追加</button></header><p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
+#frame{margin-top:8px;text-align:right}#reader #frame[hidden]{display:block!important;opacity:0;pointer-events:none;position:absolute;width:2px;height:2px;overflow:hidden}#reader #frame[hidden] #larger{display:none}#reader #movie{display:block;width:100%;aspect-ratio:16/9;max-height:56vh;object-fit:contain;background:#fbf8ee;border:1px solid var(--rule)}#reader #larger{font-size:13px;text-decoration:underline;border:none;padding:3px 2px;min-height:44px;color:var(--green)}#reader #toggleRow{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#reader #toggleFilm{width:20px;min-height:20px;height:20px;accent-color:var(--green)}#reader #frame:not([hidden])+#cue{font-size:17px;margin-top:0}#reader #trialAnswers[hidden]{display:none!important}</style>
+<header><img id="cover" alt="歯車を載せたClawd"><div id="brand"><h1>Claude 設定読本</h1><div id="edition">Windows版・非公式　全9話／36手順</div></div><div id="slip">FIELD NOTES　06<br><span>2026.12.24　改訂版</span></div><button id="pin" class="clean">ホーム画面に追加</button></header><p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
 <div id="resumeBanner" hidden><b id="returnText"></b><button id="returnLast">続きから</button></div>
 <div id="spread">
 <aside><div class="cap">目次　／　全9話</div><div id="index"></div><div id="bookStats"></div><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
@@ -25,7 +25,7 @@
 <select id="phone" aria-label="レッスンを選択"></select><h2 id="topic"></h2>
 <p id="goals"></p>
 <div id="transport"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings">声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
-<div id="soundLine"><p role="status" id="status">「音声を聞く」で動画と読み上げが始まります。オンライン音声は説明文を外部に送ります。</p><button id="quick">音が出ない？</button></div>
+<div id="soundLine"><p role="status" id="status">「音声を聞く」で動画と読み上げが始まります。オンライン音声には教材の文を送ります。</p><button id="quick">音が出ない？</button></div>
 <div id="bar"><button id="prev">‹ 戻る</button><span id="pos"></span><button id="next">次へ ›</button></div>
 <h2 id="focus" tabindex="-1"></h2>
 <div id="map" hidden><span>左のメニュー<br><b>左下の名前</b></span>→<span>歯車の<br><b>設定</b></span>→<span>左側の<br><b>外観</b></span></div>
@@ -60,7 +60,7 @@
 <p class="note">チェックの結果はこのブラウザでのみ使います。学習済みの回としおりには影響しません。</p>
 </div></dialog>
 
-<dialog id="sound" aria-labelledby="vhead"><div class="head"><h2 id="vhead">音声の設定・音が出ないとき</h2><button>閉じる</button></div><div class="pad"><p><b>① 音量と出力先を確認</b><br>動画を聴くときの音量を上げ、Bluetoothイヤホンなどに音が出ていないか確認します。</p><p><b>② 声を選んで聞き直す</b><br>日本語の声が出ない場合は、SafariやChromeで開くか、字幕で進められます。</p><label id="toggleRow"><input id="toggleFilm" type="checkbox"> 操作動画も表示する</label><label for="voices">日本語の声</label><select id="voices"></select><p>端末にある日本語の声を優先します。オンライン音声やブラウザの自動選択では、教材の説明文が外部の音声サービスに送られる場合があります。</p><p>声は端末によって異なります。「おまかせ」では声を変えて再試行し、再生できないときは今の手順を字幕で表示します。</p><button class="major" id="replay">▶ 聞き直す</button> <button id="useText">字幕に切り替える</button><button class="clean" id="checkHere2">この端末で動作チェック</button></div></dialog>
+<dialog id="sound" aria-labelledby="vhead"><div class="head"><h2 id="vhead">音声の設定・音が出ないとき</h2><button>閉じる</button></div><div class="pad"><p><b>① 画面と音量を確認</b><br>このページを手前に表示し、タブがミュートになっていないか確認します。メディアの音量とイヤホンの接続も確認してください。</p><p><b>② 声を選んで聞き直す</b><br>日本語の声が出ない場合は、SafariやChromeで開くか、字幕で進められます。</p><label id="toggleRow"><input id="toggleFilm" type="checkbox"> 操作動画も表示する</label><label for="voices">日本語の声</label><select id="voices"></select><p>端末にある日本語の声を優先します。オンライン音声やブラウザの自動選択では、教材の説明文が外部の音声サービスに送られる場合があります。</p><p>声は端末によって異なります。「おまかせ」では声を変えて再試行し、再生できないときは今の手順を字幕で表示します。</p><button class="major" id="replay">▶ 聞き直す</button> <button id="useText">字幕に切り替える</button><button class="clean" id="checkHere2">この端末で動作チェック</button></div></dialog>
 <dialog id="help" aria-labelledby="phead"><div class="head"><h2 id="phead">ホーム画面に追加</h2><button>閉じる</button></div><div class="pad"><h3>iPhone・iPad</h3><p>Safariで開き、共有ボタンを押します。見当たらない場合はページメニューから「共有」を選びます。</p><p>一覧を下に送り「ホーム画面に追加」→「追加」。項目がなければ「アクションを編集」を確認してください。</p><h3>Android</h3><p>Chrome右上の「︙」を押し、「ホーム画面に追加」または「インストールしてショートカットを作成」を選びます。「ショートカットを作成」が出たら選び、「追加」で登録します。</p><h3>登録のあとに</h3><p>「Claude設定読本」または「Claude読本」のアイコンから開きます。アプリ内ブラウザで開いているときはSafariやChromeに切り替えてください。別のブラウザやウェブアプリに移る前は「記録を保存」で進み具合を残せます。</p><button class="clean" id="checkHere3">この端末で動作チェック</button>
 </div></dialog>
 <dialog id="numbers" aria-labelledby="nhead"><div class="head"><h2 id="nhead">続きから読む</h2><button>閉じる</button></div><div class="pad">
@@ -265,7 +265,7 @@ function play(kind,fallback=false){
  show(p+1);keep();play(kind)
  }
 if(silent){
- status(fallback?'音声が途切れたため、同じ手順を字幕で再生中です。「音が出ない？」で確認できます。':'字幕で再生中です。音は出ません。',fallback);
+ status(fallback?'音声を再生できないため、同じ手順を字幕で再生中です。画面を手前に表示し「音が出ない？」で確認できます。':'字幕で再生中です。音は出ません。',fallback);
  const ms=Math.max(7300,(notes[p][0].length+notes[p][1].length)*205)/rate;filmStart(p,rate,ms/1000,cur);timer=setTimeout(advance,ms);return
  }
  const fail=()=>{if(cur())play('captions',true)};
@@ -354,7 +354,7 @@ $('copy').onclick=async()=>{
  const f=$('backup');let copied=false;try{await navigator.clipboard.writeText(f.value);copied=true}catch(e){f.focus();f.select();f.setSelectionRange(0,f.value.length);try{copied=document.execCommand('copy')}catch(e2){}}
  $('copyNotice').textContent=copied?'コピーしました。メモに貼り付けて保存してください。':'記録を長押ししてコピーするか、スクリーンショットを残してください。'
 }
-function hidden(){if(liveTest)endTrial();if(mode)stop('停止中です。再生ボタンで再開できます。')}
+function hidden(){if(liveTest){endTrial();testStatus('ページを離れたため試聴を停止しました。もう一度お試しください。')}if(mode)stop('停止中です。再生ボタンで再開できます。')}
 window.addEventListener('pagehide',hidden);document.addEventListener('visibilitychange',()=>{if(document.hidden)hidden()});
 choices();if(allowed&&synth.addEventListener)synth.addEventListener('voiceschanged',choices);
 show(p);
@@ -393,7 +393,7 @@ function trialTools(){
  $('trialSave').textContent=storable?'このブラウザで記録の書き込みができます。':'このブラウザに保存できません。「記録を保存」でファイルを残してください。';
  $('reloadTest').disabled=framed||!storable;
  $('trialExtra').hidden=!framed;
- $('trialExtra').href=$('full').href.split('#')[0]+'#check';
+ $('trialExtra').href=fullURL+'#check';
  $('reloadTest').hidden=framed;
  const prevResult=load('-qa-audio');
  resultLine(prevResult==='yes'?'前回このブラウザで「聞こえた」を選びました。':prevResult==='no'?'前回は「聞こえない」を選びました。音量と出力先を確認してください。':'音が聞こえるか確かめましょう。');
@@ -410,9 +410,12 @@ $('trialYes').onclick=()=>heard(true);$('trialNo').onclick=()=>heard(false);
 function trySound(){
  endTrial();const ticket=runID;const active=()=>ticket===runID&&diag.open;
  $('trialPlay').disabled=true;$('trialAnswers').hidden=true;resultLine('「ウィンドウズのクロードを開きます」と流れます。');testStatus('準備中です…');
- const failed=()=>{if(!active())return;endTrial();$('trialAnswers').hidden=true;testStatus('再生を開始できません。通信状態を確認し、「声の設定」か字幕をお試しください。')};
- const start=()=>{if(!active())return;clearTimeout(testTimer);testStatus('音が聞こえたら下のボタンを押してください。');$('trialAnswers').hidden=false;testTimer=setTimeout(()=>{if(active())finish()},5500)};
- const finish=()=>{if(!active())return;endTrial();$('trialAnswers').hidden=false;testStatus('音が聞こえましたか？')};
+ const failed=()=>{if(!active())return;endTrial();$('trialAnswers').hidden=true;testStatus('再生を開始できません。「声の設定」で別の声を選ぶか、SafariやChromeでこのページを開いてください。')};
+ let began=null;
+ const start=()=>{if(!active()||began!==null)return;began=Date.now();clearTimeout(testTimer);testStatus('再生中です。最初の一文をお聞きください。');testTimer=setTimeout(failed,6800)};
+ const finish=()=>{if(!active())return;
+ if(began===null||Date.now()-began<550){endTrial();$('trialAnswers').hidden=true;resultLine('音声がすぐに終了しました。');testStatus('このページを手前に表示して、もう一度お試しください。音が出ないときは「声の設定」で別の日本語の声を選べます。');return}
+ endTrial();$('trialAnswers').hidden=false;testStatus('音が聞こえましたか？')};
  testTimer=setTimeout(failed,6800);
  try{
  /*TEST_RECORDED*/
@@ -425,7 +428,7 @@ function trySound(){
  }catch(e){failed()}
 }
 $('trialPlay').onclick=trySound;
-diag.addEventListener('close',endTrial);
+diag.addEventListener('close',()=>{if(!diag.open)endTrial()});
 $('testSettings').onclick=()=>{endTrial();diag.close();$('settings').click()};
 $('checkHere').onclick=checkNow;
 $('checkHere2').onclick=()=>{$('sound').close();checkNow()};
@@ -437,7 +440,7 @@ $('reloadTest').onclick=()=>{
  location.reload()
 };
 function onCheck(){
- if(framed||typeof location==='undefined')return;
+ if(typeof location==='undefined'||framed)return;
  const mark=location.hash.match(/^#check(?:-(\d{10,16}))?$/);if(!mark)return;
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  checkNow();
