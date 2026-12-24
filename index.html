@@ -313,6 +313,127 @@ body:has(dialog[open]){overflow:hidden}
  #spread,#mast{display:block}
  #map span,#tip{border:1px solid}
 }
+/* Table of contents and cover across zoom levels */
+#contents{border-bottom:3px solid;min-height:48px;padding-bottom:6px;font-size:1.4rem;line-height:1.4;letter-spacing:.08em}
+#contents .glyph{width:1.1em;margin-right:.35em}
+#tocOpen{display:none}
+#index i,#topic i{white-space:nowrap;flex:none}
+#topic span{min-width:0;text-wrap:pretty}
+#topic i{margin-right:.4em}
+#heading{max-width:100%}
+#brand h1 b{letter-spacing:-.012em;-webkit-text-stroke:.005em}
+#brand h1 span{letter-spacing:-.06em}
+#edition{flex-wrap:wrap}
+#edition>span,#edition>b{white-space:nowrap}
+#edition>span{margin:0;line-height:1.6}
+#edition b{font-weight:800}
+#portrait{max-width:196px}
+#burst{bottom:-7%}
+#tools button[aria-pressed=true]:hover{color:var(--ink)}
+#reader #tools button[aria-pressed=true]{background:var(--ink);color:white}
+#bar button{white-space:normal}
+#map span,#topic span,#order>div,.meta,#tools>*{min-width:0}
+#reader #tools{grid-gap:10px}
+#bookStats{font-size:.9rem;letter-spacing:.01em;margin:0 11px 0 auto;padding-left:6px}
+#tocOpen .chev{width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 4px 0;flex:none}
+#tocOpen[aria-expanded=true] .chev{transform:rotate(225deg);margin:4px 2px 0 0}
+@media(max-width:940px){
+ aside{display:block;border:none;max-width:800px;margin:0 auto 12px;padding:0}
+ #contents{border:0;padding:0;min-height:0}
+ #tocOpen{display:flex;width:100%;font-size:1rem;align-items:center;padding:8px 13px;text-align:left;min-height:48px;border-width:2px}
+ #tocOpen[aria-expanded=true]{background:#ffed88}
+ #contentsList,#contents .pcTitle,aside .note{display:none}
+ #contentsList.expanded{display:block;padding:0 2px 12px}
+ #index h3{margin-top:12px}
+ #mast h1{font-size:5.2vw}
+}
+@media(max-width:760px){
+ #tools{display:grid;grid-template-columns:1fr 1.14fr}
+ #tools #fontSize,#tools #pin{margin:0}
+ #mast h1{font-size:7.65vw}
+ #mast #brand p{max-width:none}
+ .jacket{height:19vw;align-self:center}
+ #portrait{max-width:140px;width:63%}
+ #burst{bottom:-3%;width:45%}
+ #burst span{font-size:1.92vw}
+ .rays{right:1%}
+}
+@media(max-width:560px){
+ #mast{grid-template-columns:63% 37%;padding:13px 0 12px}
+ #edition{font-size:.8rem;letter-spacing:.025em}
+ #edition i{display:none}
+ #edition b{margin-left:6px}
+ #edition span{letter-spacing:.03em}
+ #brand h1{display:block}
+ #mast h1{font-size:9vw;line-height:1.1;margin-top:2px}
+ #mast h1 span{display:block;font-size:1.37em;line-height:1;margin:0 0 1px}
+ #brand p{font-size:.93rem;line-height:1.55}
+ #brand p span{display:none}
+ .jacket{height:34vw;min-height:0;max-height:167px}
+ #portrait{width:83%;left:53%;top:45%;max-width:148px}
+ #burst{width:55%;left:-5%;bottom:-5%}
+ #burst span{font-size:2.58vw}
+ .rays{right:-1%;top:-6%;width:15%}
+ .dots{inset:4% 4% 3%}
+ #reader #tools{grid-gap:8px;margin-top:11px}
+ #tools button{font-size:.93rem}
+ #topic{font-size:1.36rem}
+ #topic i{font-size:1.14em}
+ #resumeBanner{justify-content:space-between}
+ #resumeBanner b{font-size:.95rem;margin-right:4px}
+ #returnLast{font-size:.9rem;padding:5px 7px}
+ #index button{padding:10px 7px}
+ #index h3{font-size:1rem}
+ #order{margin:0 0 6px}
+ #soundLine{align-items:baseline}
+ #bookStats{font-size:.875rem}
+ #bar{padding:8px 0}
+ .large #tools .glyph,.large #fontSize:before,.large #order .glyph,.large #lessonInfo{display:none}
+ .large #resumeBanner,.large #order{row-gap:6px}
+ .large #tools button{font-size:.875rem}
+ .large #edition{font-size:.775rem}
+ .large #tools{grid-template-columns:.94fr 1.2fr}
+ .large #play,.large #captions,.large #settings,.large #speed{font-size:.96rem}
+ .large #map{display:block;font-size:0}
+ .large #map span{display:block;font-size:1rem;margin-top:5px;text-align:left;padding:8px}
+ .large #map br{display:none}
+ .large #map b{margin-left:.45em}
+ .large #tools #fontSize{font-size:.93rem}
+ .large #resumeBanner b{font-size:.905rem}
+}
+@media(max-width:382px){
+ #tools .glyph,#fontSize:before{display:none}
+ #reader #tools{grid-template-columns:.94fr 1.2fr}
+ #tools button{padding:5px 2px}
+ #tocOpen{font-size:1rem;padding:8px 9px}
+ #edition{font-size:.77rem}
+ #edition span{letter-spacing:0}
+ #edition b{margin-left:4px}
+ #topic{font-size:1.25rem}
+ #resumeBanner b{font-size:.9rem}
+ #status{flex:1 1 8em}
+ .large #reader #tools{grid-template-columns:1fr}
+ .large #tocOpen .glyph{display:none}
+ .large #tocOpen{font-size:.94rem}
+ .large #bookStats{font-size:.825rem}
+ .large #edition b{margin:0}
+ .large #edition{display:grid}
+ .large #play,.large #captions,.large #settings,.large #speed{font-size:.91rem;padding:9px 2px}
+ .large #transport{grid-gap:6px}
+ .large #settings .glyph{display:none}
+ .large #strip,.large #steps{grid-template-columns:repeat(2,1fr)}
+ .large #strip{grid-template-columns:1fr}
+ .large #resumeBanner b{font-size:.83rem}
+ .large #returnLast{font-size:.8rem}
+}
+@media(max-width:330px){
+ #topic{font-size:1.2rem}
+ #tocOpen .glyph{display:none}
+ .large #tocOpen{flex-wrap:wrap}
+ .large #transport{grid-template-columns:1fr}
+}
+@media(prefers-contrast:more){#tocOpen{border-width:3px}}
+@media print{#reader #spread aside{display:none}}
 
 </style></head><body><div lang="ja" id="reader">
 <section id="legacy"><h1>Claude 設定読本</h1><p>音声付き動画を直接開けます。続きから再開するには、最新の Safari や Chrome でこのページを開いてください。</p><a href="narrated/1.mp4">第1話　文字を大きくする ↗</a><a href="narrated/2.mp4">第2話　日本語で音声入力する ↗</a><a href="narrated/3.mp4">第3話　利用枠と追加費用を確認する ↗</a><a href="narrated/4.mp4">第4話　いつもの指示を覚えてもらう ↗</a><a href="narrated/5.mp4">第5話　Gmail などの連携を確認する ↗</a><a href="narrated/6.mp4">第6話　朝のタスクの通知を見直す ↗</a><a href="narrated/7.mp4">第7話　ブラウザ操作の許可を絞る ↗</a><a href="narrated/8.mp4">第8話　スマホで作業を引き継ぐ ↗</a><a href="narrated/9.mp4">第9話　並行作業と権限を管理する ↗</a></section><a href="#lesson" id="skip">レッスン本文へ移動</a>
@@ -320,9 +441,9 @@ body:has(dialog[open]){overflow:hidden}
 <header>
 <div id="mast">
  <div id="brand">
-  <div id="edition"><span lang="en">WINDOWS</span> 版 <i></i> 非公式ガイド</div>
+  <div id="edition"><span><span lang="en">WINDOWS</span>版</span><i></i><b>非公式ガイド</b></div>
   <h1><span lang="en">Claude</span> <b>設定読本</b></h1>
-  <p>音声と画面で学ぶ、<wbr>はじめての設定から仕事の活用まで。</p>
+  <p><span>音声と画面で学ぶ、</span><wbr>基本の設定から仕事の活用まで。</p>
  </div>
  <div class="jacket">
    <div class="dots"></div>
@@ -340,10 +461,10 @@ body:has(dialog[open]){overflow:hidden}
 <p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
 <div id="resumeBanner" hidden><b id="returnText"></b><button id="returnLast">続きから</button></div>
 <div id="spread">
-<aside aria-labelledby="contents"><nav aria-labelledby="contents"><div class="toc"><h2 id="contents"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>目次</h2><span id="bookStats"></span></div><div id="index"></div></nav><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
-<main id="lesson" aria-labelledby="topic" tabindex="-1"><div id="chooser"><label for="phone"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>目次</label><select id="phone" aria-label="目次　レッスンを選択"></select></div>
+<aside aria-labelledby="contents"><h2 id="contents"><span class="pcTitle"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>目次</span><button id="tocOpen" aria-expanded="false" aria-controls="contentsList"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg><span id="tocAction">目次を開く</span><span id="bookStats"></span><span class="chev" aria-hidden="true"></span></button></h2><nav aria-label="全9話の目次" id="contentsList"><div id="index"></div></nav><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
+<main id="lesson" aria-labelledby="topic" tabindex="-1">
 <div id="order"><div class="meta"><span id="level"></span><span id="lessonInfo"></span><span class="duration"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="duration"></span></span></div><div><span id="progress" class="cap"></span><button class="clean" id="resumeTop" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6M12 8v5l3 1"/></svg>続きから</button></div></div>
-<h2 id="topic" tabindex="-1"></h2>
+<select hidden id="phone" aria-label="レッスンを選択"></select><h2 id="topic" tabindex="-1"></h2>
 <p id="goals"></p>
 <div id="transport" role="group" aria-label="音声と字幕の再生"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.4-2.3 1.3L4.7 5 2.5 9l1.8 1.8v2.5L2.5 15l2.2 4 2.4-.7 2.3 1.3L10 22h4l.6-2.4 2.3-1.3 2.4.7 2.2-4-1.8-1.7v-2.5L21.5 9l-2.2-4-2.4.7-2.3-1.3L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg>声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
 <div id="soundLine"><p role="status" id="status">「音声を聞く」を押すと、この回の最後まで再生します。</p><button id="quick" aria-haspopup="dialog">音が出ない？</button></div>
@@ -465,7 +586,7 @@ data.forEach((l,i)=>{
 for(let j=0;j<4;j++)stepBtns.push(node($('steps'),'button','手順 '+(j+1),()=>go(p-p%4+j)));
 function refresh(){
  const k=Math.floor(p/4);
- rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?'済':(i===k?'▶':'');ticks[i].setAttribute('aria-hidden','true');b.setAttribute('aria-label','0'+(i+1)+' '+data[i][0]+(yes?' 完了済み':''));$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
+ rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?(i===k?'▶ 済':'済'):(i===k?'▶':'');ticks[i].setAttribute('aria-hidden','true');b.setAttribute('aria-label','0'+(i+1)+' '+data[i][0]+(yes?' 完了済み':''));$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
  $('phone').value=String(k);$('progress').textContent=done.length+' / 9 完了';$('bookStats').textContent='学習済み　'+done.length+' / 9 話';
  $('level').textContent=names[group(k)];$('lesson').setAttribute('data-level',String(group(k)));$('lessonInfo').textContent='全4手順';$('duration').textContent='動画 '+Math.round(cuts[k][4])+'秒';
  const on=marks.includes(p);$('mark').textContent=on?'★ しおりを外す':'☆ しおり';$('mark').setAttribute('aria-label',$('mark').textContent+(on?'':'を付ける'));$('mark').setAttribute('aria-pressed',String(on));
@@ -510,7 +631,7 @@ if(complete){
 }
 function show(q){
  if(!safe(q))return;p=q;directLink(q);const s=q%4,i=Math.floor(q/4),l=data[i];
- clearAndAdd($('topic'));node($('topic'),'i','0'+(i+1));node($('topic'),'span',l[0]);$('topic').setAttribute('aria-label','第'+(i+1)+'話　'+l[0]);$('goals').textContent=goals[i];$('focus').textContent=id(q)==='82'?'スマホの「Code」で同じ作業を開く':l[6][s];$('cue').textContent=notes[q][0];$('tip').textContent=notes[q][1];draw(q);
+ clearAndAdd($('topic'));node($('topic'),'i','0'+(i+1));node($('topic'),'span',l[0]);$('topic').setAttribute('aria-label','第'+(i+1)+'話　'+l[0]);$('lesson').setAttribute('data-episode',String(i+1));$('goals').textContent=goals[i];$('focus').textContent=id(q)==='82'?'スマホの「Code」で同じ作業を開く':l[6][s];$('cue').textContent=notes[q][0];$('tip').textContent=notes[q][1];draw(q);
  $('pos').textContent='手順 '+(s+1)+' / 4';$('now').setAttribute('data-at',String(s+1));$('next').textContent=s===3?'次の話 ›':'次へ ›';$('prev').textContent=s===0&&q?'‹ 前の話':'‹ 戻る';$('prev').disabled=q===0;$('next').disabled=q===35;
  stepBtns.forEach((b,j)=>selected(b,j===s));$('check').hidden=s!==3;if(s===3)test(i);refresh()
 }
@@ -640,6 +761,7 @@ function stop(t){
 }
 function go(q,scroll=true){
  const source=document.activeElement,old=p;
+ if(typeof HTMLElement!=='undefined' && $('tocOpen').getAttribute('aria-expanded')==='true')setTOC(false);
  if(!safe(q))return;
  stop(canHear?'停止中です。音声または字幕でここから進めます。':'このブラウザでは「字幕で進む」を押してください。');show(q);keep();$('resumeBanner').hidden=true;
  if(scroll&&source&&typeof HTMLElement!=='undefined'){
@@ -872,10 +994,22 @@ function onCheck(){
 }
 window.addEventListener('hashchange',()=>{if(location.hash==='#check'&&!diag.open&&!document.querySelector('dialog[open]'))onCheck()});
 onCheck();
+function setTOC(open){
+ $('tocOpen').setAttribute('aria-expanded',String(open));
+ $('tocAction').textContent=open?'目次を閉じる':'目次を開く';
+ $('contentsList').classList.toggle('expanded',open);
+}
 if(typeof HTMLElement!=='undefined'){
+ $('tocOpen').onclick=()=>setTOC($('tocOpen').getAttribute('aria-expanded')!=='true');
+ $('contentsList').addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('tocOpen').offsetWidth && $('tocOpen').getAttribute('aria-expanded')==='true'){
+   e.preventDefault();setTOC(false);$('tocOpen').focus()
+  }
+ });
  let bigText=load('-large')==='1';
  function sizeText(){
   document.documentElement.classList.toggle('large',bigText);
+  $('fontSize').setAttribute('aria-label',bigText?'標準に戻す　このガイドの文字サイズ':'文字を大きく　このガイドを拡大表示');
   $('fontSize').setAttribute('aria-pressed',String(bigText));
   $('fontSize').textContent=bigText?'標準に戻す':'文字を大きく';
  }
