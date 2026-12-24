@@ -19,7 +19,7 @@
 <select id="phone" aria-label="レッスンを選択"></select><h2 id="topic"></h2>
 <p id="goals"></p>
 <div id="transport"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings">声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
-<div id="soundLine"><p role="status" id="status">「音声を聞く」で再生。オンライン音声は説明文を外部へ送ります。</p><button id="quick">音が出ない？</button></div>
+<div id="soundLine"><p role="status" id="status">「音声を聞く」でこの回を再生します。オンライン音声では説明文を外部に送ります。</p><button id="quick">音が出ない？</button></div>
 <div id="bar"><button id="prev">‹ 戻る</button><span id="pos"></span><button id="next">次へ ›</button></div>
 <h2 id="focus" tabindex="-1"></h2>
 <div id="map" hidden><span>左のメニュー<br><b>左下の名前</b></span>→<span>歯車の<br><b>設定</b></span>→<span>左側の<br><b>外観</b></span></div>
@@ -97,7 +97,7 @@ function reloadFlags(){
 reloadFlags();
 let wrote=false;
 function saveLabel(){
- $('saveState').textContent=!storable?'自動保存できません。閉じる前に記録を保存してください。':framed?'続きから確実に開くには、上の「自動保存版を開く」を使ってください。':(wrote||was)?'このブラウザに保存しました。ほかの端末では「記録を保存」を使ってください。':'このブラウザに進み具合を自動保存します。閲覧データを消すと記録も消えます。'
+ $('saveState').textContent=!storable?'自動保存できません。閉じる前に記録を保存してください。':framed?'同じブラウザで再開できます。スマホに登録するには、上の「自動保存版を開く」を押してください。':(wrote||was)?'このブラウザに保存しました。ほかの端末では「記録を保存」を使ってください。':'このブラウザに進み具合を自動保存します。閲覧データを消すと記録も消えます。'
 }
 const fullURL='https://michiyosi.github.io/claude-guide-jp-2026/';
 function keep(){wrote=put('',p);saveLabel();if(framed)$('full').href=fullURL+'#r='+encodeURIComponent(record())}
@@ -106,7 +106,7 @@ window.addEventListener('storage',e=>{
  const i=Math.floor(p/4),wasDone=done.includes(i),wasPassed=answered.has(i);
  reloadFlags();refresh();
  if(p%4===3&&(wasDone!==done.includes(i)||wasPassed!==answered.has(i)))test(i);
- if($('numbers').open)listMarks();if(framed&&wrote)$('full').href=fullURL+'#r='+encodeURIComponent(record())
+ if($('numbers').open)listMarks();if(framed&&(wrote||was))$('full').href=fullURL+'#r='+encodeURIComponent(record())
 });
 function node(parent,tag,text,click){const e=document.createElement(tag);e.textContent=text;if(click)e.onclick=click;parent.append(e);return e}
 const selected=(b,yes)=>b.setAttribute('aria-current',String(yes));
@@ -248,10 +248,11 @@ function listMarks(){$('backup').value=record();$('marks').replaceChildren();
  if(marks.length)node($('marks'),'h3','しおり一覧');
  marks.forEach(q=>node($('marks'),'button',id(q)+'　'+data[Math.floor(q/4)][0]+'・手順'+(q%4+1),()=>reopen(q)));
 }
-$('resumeTop').onclick=$('saveFast').onclick=$('resume').onclick=()=>{
+$('resumeTop').onclick=$('resume').onclick=()=>{
  $('entry').value='';$('backup').value=record();$('warning').textContent='';$('copyNotice').textContent='';listMarks();
  openBox('numbers');$('saveFile').textContent='記録をファイルに保存（'+id(p)+'）';$('fileRead').value=''
 }
+$('saveFast').onclick=()=>{$('resume').onclick();$('saveFile').focus({preventScroll:true});$('saveFile').scrollIntoView({block:'center'})};
 $('restore').onsubmit=e=>{
  e.preventDefault();const raw=$('entry').value.normalize('NFKC').trim().split(/\s*\/\s*/),tokens=s=>s.split(/[\s、,]+/),twos=a=>a.length<=36&&a.every(n=>/^[1-9][1-4]$/.test(n));
  const bad=()=>{$('warning').textContent='各番号は第1〜9話と手順1〜4の2桁です。例　23。保存した記録はそのまま貼り付けてください。';$('entry').focus()};
@@ -295,6 +296,7 @@ if(was&&p){$('returnText').textContent='前回の続き　'+step(atOpen);$('retu
 if(framed){
  $('switch').hidden=false;
  $('pin').hidden=true;
+ if(was&&(p!==0||marks.length||done.length||answered.size))$('full').href=fullURL+'#r='+encodeURIComponent(record());
  $('full').onclick=()=>{if(mode)stop('別の画面で同じ手順を開きます。')};
 }else if(location.hash.startsWith('#r=')){
  let restored='';try{restored=decodeURIComponent(location.hash.slice(3))}catch{}
