@@ -1,81 +1,379 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f9f6ed"><meta name="apple-mobile-web-app-title" content="Claude設定読本"><meta name="description" content="Windows版Claudeの設定を、全9話の動画、音声と写真で一つずつ試す非公式ガイド。"><link rel="icon" sizes="192x192" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="guide.webmanifest"><title>Claude設定読本</title>
-</head><body><div lang="ja" id="reader">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffdf30"><meta name="apple-mobile-web-app-title" content="Claude設定読本"><meta name="description" content="Windows版Claudeの設定を、全9話の動画、音声と写真で一つずつ試す非公式ガイド。"><link rel="icon" sizes="192x192" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="guide.webmanifest"><title>Claude設定読本</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#201f1b}#reader{--red:#ae3521;--ink:#201f1b;--paper:#f9f6ed;--rule:#b9b5a8;--green:#006454;max-width:1220px;margin:auto;font:16px/1.55 "Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;background:#fffdf8;min-height:44px;border:1px solid #595546;border-radius:3px;padding:6px 12px;cursor:pointer;font-weight:700;touch-action:manipulation}button:disabled{opacity:.44;cursor:default}button:hover:not(:disabled),select:hover{background:#ffefc4}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #0069b5;outline-offset:2px}a{color:#075f57;text-underline-offset:3px}h1,h2,h3,p{margin:0}button,select,input{max-width:100%}[hidden]{display:none!important}#reader header{display:flex;align-items:center;border-top:5px solid var(--red);border-bottom:2px solid;gap:16px;padding:8px 20px 9px 12px}#cover{width:94px;height:80px;object-fit:cover;object-position:50% 45%;border:1px solid;border-radius:2px}
-#brand{flex:1;min-width:0}#reader h1{font:900 clamp(24px,3.1vw,40px)/1.15 Georgia,"Yu Mincho",serif;letter-spacing:-.04em}#edition{font-size:12px;letter-spacing:.06em;color:#534c42;margin-top:4px}#slip{font:italic bold 18px/1.2 Georgia;color:var(--red);letter-spacing:.03em;text-align:right}#slip span{font:700 13px/1.6 sans-serif;color:var(--ink)}.clean{background:none;border:1px solid #706b5d;font-size:14px}.major{color:#fff;background:#ad351e;border-color:#932918}.major:hover:not(:disabled){background:#8f2816}.dark{color:white;background:#21201d}.dark:hover:not(:disabled){background:#443f39}
-#spread{display:grid;grid-template-columns:minmax(224px,27%) minmax(0,1fr)}aside{border-right:1px solid var(--ink);padding:16px 18px}#reader main{min-width:0;padding:16px clamp(16px,2.8vw,36px) 22px}.cap{color:var(--red);font-weight:800;font-size:14px;letter-spacing:.06em}#index h3{font-size:14px;margin:16px 0 4px;border-bottom:2px solid #201f1b;padding-bottom:4px}#index button{display:flex;gap:10px;align-items:center;min-height:48px;font-size:15px;line-height:1.4;width:100%;border:0;border-bottom:1px solid var(--rule);text-align:left;background:transparent;padding:7px 4px}#index i{font:bold italic 20px Georgia;color:var(--red)}#index button[aria-current=true]{background:#f9dfab}#index button:hover{background:#f6e9ce}#index button span{margin-left:auto;color:var(--green)}
-#goals{font-size:15px;margin:5px 0 8px;color:#514b43}#topic{font-size:clamp(22px,2.5vw,31px);line-height:1.3;letter-spacing:-.025em}#phone{display:none}#transport{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0 4px}#play{min-width:165px;font-size:17px}#speed{font-size:14px;padding:4px}#status{font-size:13px;line-height:1.45;min-height:20px;margin:5px 0 10px;color:#51493e}#bar{border-block:1px solid var(--rule);display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:7px;padding:6px 0}#bar button{font-size:14px}#pos{font-weight:700;font-size:14px;text-align:center}#focus{font-weight:800;line-height:1.45;font-size:clamp(18px,2.1vw,24px);margin:10px 0 6px}#cue{font-size:clamp(16px,1.65vw,20px);line-height:1.62;margin:6px 0 8px}#tip{margin:9px 0 11px;padding:4px 0 4px 10px;border-left:3px solid var(--red);font-size:15px;color:#433e35}#photo{display:block;background:#232426;border:none;padding:0;position:relative;overflow:hidden;width:100%;aspect-ratio:3.075;margin-top:8px;cursor:zoom-in}#pic{width:107.4%;position:absolute;top:-25.7%;left:-3.7%;max-width:none}#photo:hover:not(:disabled){background:#232426}#zoomlabel{display:block;font-size:12px;line-height:1.5;text-align:right;margin-top:3px}#steps,.duo{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#steps button{font-size:14px;padding:4px 0}#steps button[aria-current=true]{color:white;background:#22211e}#strip{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--rule);margin-top:11px;padding-top:9px;font-size:14px;flex-wrap:wrap}#strip button{font-size:14px}#saveState{font-size:13px;margin-top:6px;color:#524b43}.duo{grid-template-columns:1fr 1fr}
-#diagram{padding:12px 15px;background:#202825;color:#fff;border-radius:3px;margin:10px 0 5px}#diagram small{display:block;color:#fae5bd;font-size:13px;font-weight:bold;letter-spacing:.06em}#diagram strong{display:block;font-size:clamp(16px,1.8vw,21px);margin:5px 0 8px}#diagram .choice{display:flex;gap:9px;align-items:center;flex-wrap:wrap}#diagram em{background:#fff6e5;color:#272624;font-weight:bold;font-size:14px;font-style:normal;border-radius:3px;padding:7px 10px}#diagram em.ok{background:#aff2d1;color:#103b2a}#diagram .toggle{display:inline-block;width:32px;height:18px;border-radius:16px;padding:3px;background:#485449;vertical-align:-3px;margin-right:4px}#diagram .toggle:before{display:block;content:"";height:12px;width:12px;border-radius:8px;background:white}#map{padding:8px;border:1px solid #afa490;display:flex;align-items:center;gap:8px;justify-content:space-around;font-weight:700;font-size:14px}#map b{color:#9e2c19}#map span{border-left:2px solid var(--red);padding-left:8px}#check{margin:13px 0 6px;border:2px solid var(--ink);background:#fffcf4;padding:14px}#check h3{font-size:18px;margin:4px 0 8px}#answers button,#marks button{width:100%;display:block;text-align:left;margin:5px 0;font-size:15px}#message{margin-top:6px;font-weight:bold}#finish{width:100%;margin-top:10px}#after{font-size:15px;margin-top:8px}#foot{border-top:2px solid;padding:10px 18px 18px;font-size:14px;line-height:1.65}#foot details{margin-top:7px}summary{cursor:pointer;font-weight:700;padding:7px 0}#foot a{margin-right:12px;display:inline-block;padding:7px 0}.note{font-size:14px;color:#534c42;margin:8px 0}#resumeBanner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#e2eee5;font-size:14px;padding:8px}dialog{background:#fffcf3;border:2px solid #27241f;color:var(--ink);width:min(95%,520px);max-width:96%;padding:0;max-height:92dvh;overscroll-behavior:contain}dialog::backdrop{background:#121411ba}dialog .head{background:#fffcf3;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;border-bottom:1px solid #a29f94;padding:8px 12px;gap:5px;z-index:1}dialog h2{font-size:19px}dialog .pad{padding:14px}dialog h3{margin:8px 0 4px;font-size:16px}dialog p{margin:6px 0;font-size:15px}dialog select,dialog input{width:100%;padding:8px;font-size:16px}dialog input{cursor:text}#restore{display:grid;grid-template-columns:1fr auto;gap:6px}#restore label{grid-column:1/-1}#copy{width:100%;margin-top:6px}#warning{font-size:15px;color:#9f241a}#enlarge{width:min(98%,1100px);max-width:98%}#pan{overflow:auto;max-height:60vh}#bigPhoto{position:relative;aspect-ratio:3.075;min-width:775px;overflow:hidden}#big{width:107.4%;top:-25.7%;left:-3.7%;position:absolute}#zoomNote{padding:5px 10px;font-size:14px}#bookStats{font-size:14px;border-bottom:1px solid var(--rule);padding:10px 0}#order{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:6px}#lessonInfo{font-size:13px;letter-spacing:.05em;color:var(--red);font-weight:bold}#shortBar{display:none}#reader #copyNotice{color:var(--green);font-weight:700}
-@media(max-width:800px){#spread{display:block}#slip,aside,#topic{display:none}#phone{display:block;width:100%;font-size:16px;letter-spacing:-.03em;padding:4px;background:#fffdf7}#reader header{padding:6px 9px;gap:9px}#cover{width:60px;height:55px}#edition{letter-spacing:0;font-size:11px}#brand h1{font-size:23px}#reader main{padding:10px 12px 15px}#goals{font-size:14px;line-height:1.48}#transport{display:grid;grid-template-columns:1.55fr 1fr 1fr auto;gap:5px}#transport button,#bar button,#strip button{padding:5px 7px;font-size:14px}#reader #play{min-width:0;font-size:15px}#status{margin-bottom:7px}#reader #pin{font-size:13px;padding:4px 7px}#speed{font-size:13px;padding:3px}#order{margin-bottom:4px}#lessonInfo{font-size:12px}#reader #focus{margin:8px 0 3px}#pos{font-size:13px}#diagram{padding:10px 12px}#foot{padding:9px 12px}#reader #tip{font-size:14px}#reader #cue{line-height:1.55}#bar{padding:4px 0}#map{font-size:13px}#check{padding:10px}#steps button{font-size:13px}}
-@media(max-width:400px){#transport{grid-template-columns:1.55fr 1.15fr 1fr auto}#reader #transport button{padding:3px;font-size:13px}#reader #play{font-size:14px}#speed{font-size:12px;padding:2px}#reader #pin{max-width:63px;font-size:12px}#reader #strip{gap:4px}#strip button{font-size:13px;padding:4px 6px}#reader h1{font-size:22px}}
-@media(max-width:350px){#reader main{padding-inline:8px}#reader #transport{grid-template-columns:1.4fr 1fr 1fr}#speed{grid-row:2;grid-column:1/4}#cover{width:44px;height:44px}#reader h1{font-size:19px}#edition{font-size:10px}#bar button{font-size:13px}#reader #strip{font-size:13px}#reader #phone{font-size:15px}#reader #pin{padding:2px 3px}#diagram .choice{gap:5px}}
-@media(prefers-reduced-motion:no-preference){#focus{animation:appear .18s ease-out}@keyframes appear{from{opacity:.75;transform:translateY(2px)}}}
-#quick{border:none;color:#075f57;background:none;text-decoration:underline;text-underline-offset:3px;padding:2px 0;min-height:44px;font-size:14px}#status{margin:0;flex:1;min-width:min(100%,175px)}#soundLine{display:flex;gap:0 8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}#reader #status.fallback{color:#942411;font-weight:bold}#saveRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}#saveState{margin:0;flex:1;min-width:min(100%,150px)}#saveFast{font-size:14px}#marks button{white-space:normal}#resumeTop{font-size:14px;padding:4px 9px}#fileRead{position:absolute;clip-path:inset(50%);height:1px;width:1px;min-height:0;padding:0;border:0}#fileOpen,#saveFile,#openLink{width:100%;margin:6px 0}#fileOpen{color:#075f57;border-color:#075f57}#after button{display:block;margin:8px 0;width:100%}#check .clean{font-size:15px}#reader #saveFast{padding:5px 9px}#openLink{display:block;font-size:16px;text-align:center;font-weight:bold;background:#075f57;color:white;border-radius:3px;padding:10px}#reader #saveFile{background-color:#eee9dc}#introSave{font-size:14px;margin-bottom:10px;color:#433e35}#phone optgroup{font-weight:700}#order>div{display:flex;align-items:center;gap:10px}#reader summary{min-height:44px}#reader #lessonInfo{letter-spacing:0}#reader #order{gap:4px}@media(max-width:440px){#reader #order>div{gap:6px}#reader #progress{font-size:12px;letter-spacing:0}#reader #resumeTop{font-size:13px;padding:3px 6px}#reader #status{font-size:13px}}@media(max-width:360px){#reader #progress{display:block;font-size:12px}#reader #order>div{gap:4px}#reader #order{flex-wrap:wrap}#reader #order>div{margin-left:auto}#reader #order>div{flex-shrink:0}}@media(max-width:320px){#reader #quick{font-size:13px}#reader #soundLine{gap:4px}#reader #saveState{min-width:130px}}@media(min-width:801px){#order{margin-top:-5px}}#switch{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;padding:4px 14px;border-bottom:1px solid var(--rule);background:#f6e8c8;color:#493a29;font-size:13px}#switch a{display:inline-flex;align-items:center;min-height:44px;font-weight:bold;font-size:15px}#reader main{padding-bottom:calc(20px + env(safe-area-inset-bottom))}@media(max-width:360px){#switch span{display:none}}@media(max-width:420px){#switch{padding:0 10px}#switch span{font-size:12px}#switch a{font-size:14px}}#reader #saveState{font-size:14px}#reader #full{color:#004d41}#deviceCheck h3{border-top:1px solid var(--rule);padding-top:12px;margin:14px 0 6px}#deviceCheck h3:first-child{border:0;margin-top:0;padding-top:0}#deviceCheck .duo{gap:8px;margin:6px 0}#testSettings,#checkHere2,#checkHere3{display:block;margin:10px 0 0}#deviceCheck #trialStatus{font-weight:bold;color:var(--green)}#deviceCheck #trialExtra{display:inline-block;padding:10px 0;font-weight:bold}#checkHere{float:right;margin:0 0 8px 15px}#foot details{clear:both}#reader #pin{line-height:1.35;text-wrap:balance}dialog{max-height:min(90vh,810px);max-height:min(90dvh,810px)}dialog .pad{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#reader #foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}#reader select{font-size:16px}#reader #speed{font-size:14px}#reader #speed:focus{font-size:16px}#reader #transport{align-items:stretch}#reader #speed{min-width:0}#reader #pin,.head button{min-height:44px}#reader #focus,#goals,#cue,#tip{line-break:strict}
-@media(max-width:560px){#checkHere{float:none;display:block;width:100%;margin:0 0 10px}#reader #cover{width:50px;height:50px}#reader #pin{max-width:92px}#reader #transport{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(64px,.8fr)}#reader #transport button{line-height:1.35;padding:4px 2px}#reader #speed{padding:3px 0}#reader #soundLine{margin-top:3px}#reader #lessonInfo{font-size:12px}#reader #status{line-height:1.45}}
-@media(max-width:380px){#reader #pin{max-width:70px}#reader #speed{font-size:13px}}@media(max-width:354px){#reader #transport{grid-template-columns:1.4fr 1fr 1fr}#reader #speed{grid-column:1/4;grid-row:2;font-size:16px}#reader #cover{width:44px;height:44px}#reader #pin{max-width:60px}}
-@media(max-height:470px){dialog{height:96dvh;max-height:96dvh}#reader dialog .head{padding:4px 10px}#reader dialog .pad{padding-top:8px}}
+:root{--ink:#141828;--blue:#183fc8;--line:#c1c6d0;--sub:#444e61;--yellow:#ffdf30;--rose:#ff98ca;--mint:#54e7c7;--sky:#64dffa;--page:#fffefa;--wide:1240px;--gap:4%;color:var(--ink);background:var(--page);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Yu Gothic UI",Meiryo,sans-serif;line-height:1.65;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root.large{font-size:125%}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+#reader{overflow-wrap:anywhere;line-break:strict}
+[hidden]{display:none!important}
+button,select,input{font:inherit;max-width:100%;min-width:0;min-height:44px;padding:7px 14px;line-height:1.4;color:var(--ink);background:white;border:1.5px solid var(--ink);border-radius:6px}
+button,select,summary{font-weight:700;cursor:pointer;touch-action:manipulation}
+input::placeholder{color:#565d69}
+button{white-space:normal;overflow-wrap:anywhere}
+button:disabled{background:#f3f3f1;color:#595f6b;-webkit-text-fill-color:currentColor;opacity:1;border-color:#727783;cursor:default}
+a,#quick,#larger{color:#113da9;font-weight:700;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1.5px;min-height:44px;padding:6px 2px;display:inline-flex;align-items:center}
+.glyph{width:1.24em;height:1.24em;margin-right:.45em;vertical-align:-.24em;flex:none}
+:focus{outline:3px solid #0f1426;outline-offset:3px;box-shadow:0 0 0 4px white;position:relative;z-index:4}
+:focus:not(:focus-visible){outline:none;box-shadow:none}
+:focus-visible{outline:3px solid #0f1426;outline-offset:3px;box-shadow:0 0 0 4px white}
+#lesson:focus{z-index:1}
+:focus{scroll-margin:12px}
+.sr,#skip:not(:focus){position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);padding:0;min-height:0;white-space:nowrap}
+#skip:focus{position:fixed;top:12px;left:12px;z-index:50;background:#fff;padding:12px}
+header{background:var(--yellow);border-bottom:3px solid}
+#mast,#spread,.footInner,#switch,#resumeBanner,#legacy{max-width:var(--wide);width:92%;margin:auto}
+#mast{display:grid;grid-template-columns:minmax(0,1fr) 30% auto;align-items:center;padding:22px 0 24px;position:relative}
+#brand{position:relative;z-index:1}
+@media(min-width:761px){#mast{min-height:190px;min-height:clamp(168px,17.9vw,239px)}}
+@media(min-width:561px) and (max-width:760px){.jacket{min-height:19vw}#mast #brand p{display:block;max-width:19em}}
+@media(max-width:560px){.jacket{min-height:27vw}}
+@media(max-width:760px){#tools #fontSize{margin-right:5px}#tools #pin{margin-left:5px}}
+#edition{display:flex;align-items:center;font-weight:800;font-size:.875rem;letter-spacing:.09em}
+#edition span{font:bold 1em Arial,sans-serif;letter-spacing:.11em;margin-right:.22em}
+#edition i{display:inline-block;width:2.4rem;border-top:2px solid;margin:0 .75rem}
+h1{display:flex;align-items:baseline;flex-wrap:wrap;font-size:64px;font-size:clamp(2.5rem,5.6vw,4.95rem);font-weight:900;line-height:1.1;letter-spacing:-.055em;margin:3px 0 12px}
+h1 span{font:bold 1.2em/1 Georgia,"Times New Roman",serif;letter-spacing:-.071em;margin-right:.14em}
+h1 b{font-weight:900;-webkit-text-stroke:.025em;white-space:nowrap}
+#brand p{font-weight:700;font-size:1.02rem;letter-spacing:.045em}
+.jacket{height:100%;position:relative;pointer-events:none}
+#portrait{position:absolute;top:49%;left:48%;width:59%;max-width:211px;transform:translate(-50%,-50%) rotate(6deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--sky);overflow:hidden}
+#cover{display:block;object-fit:cover;width:100%;height:auto;margin:-4% 0}
+.dots{position:absolute;inset:9% 7% 0 10%;background:radial-gradient(circle,var(--ink) 1.3px,transparent 1.6px) 0 0/9px 9px;border-radius:55%;transform:rotate(-13deg)}
+.rays{position:absolute;width:14%;top:-2%;right:7%}
+#burst{width:35%;max-width:124px;position:absolute;left:-3%;bottom:-12%;transform:rotate(-12deg);display:grid;align-items:center;justify-items:center}
+#burst svg,#burst span{grid-area:1/1}
+#burst svg{display:block;width:100%}
+#burst span{font-weight:900;font-size:1.25vw;font-size:min(1.25vw,1.05rem);white-space:nowrap;line-height:1}
+#burst b{font:900 2.3em/1 Arial,sans-serif;vertical-align:-.15em;margin:0 .02em}
+#tools{display:grid;grid-gap:10px}
+#tools button{border:2px solid;background:var(--yellow);font-size:.925rem;text-align:left}
+#fontSize:before{content:"A";font:bold 1.33em/1 Georgia,serif;display:inline-block;margin-right:.47em;text-decoration:underline;text-underline-offset:2px}
+#tools button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#switch,#resumeBanner{display:flex;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+#switch a,#resumeBanner b{margin-right:16px}
+#switch span,#resumeBanner button{font-size:.95rem}
+#spread{display:grid;grid-template-columns:29% minmax(0,1fr);column-gap:var(--gap);padding:26px 0 40px}
+aside,main,nav{min-width:0}
+aside{border-right:1px solid var(--line);padding-right:9%}
+.toc,#order,#order>div,#soundLine,#saveRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toc{border-bottom:3px solid;min-height:48px;padding-bottom:6px}
+.toc h2{font-size:1.4rem;line-height:1.4;letter-spacing:.08em}
+.toc .glyph{width:1.1em;margin-right:.35em}
+#bookStats,#progress{font-size:.9rem;font-weight:700;color:var(--sub)}
+#index h3{display:flex;align-items:center;flex-wrap:wrap;font-size:1rem;line-height:1.55;padding:9px 11px;background:var(--mint);margin:18px 0 3px}
+#index h3:nth-of-type(2){background:var(--rose)}
+#index h3:nth-of-type(3){background:var(--sky)}
+#index strong{font-size:.94em;padding-right:.65em;margin-right:.65em;border-right:1.5px solid;letter-spacing:.02em}
+#index button{display:flex;align-items:center;width:100%;min-height:52px;padding:9px 6px;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+#index i,#topic i{font:bold italic 1.24em/1.15 Georgia,serif;color:var(--blue);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;margin-right:.6em}
+#index b{flex:1;line-height:1.55;min-width:0}
+#index button span{font-size:.86rem}
+#index button span:not(:empty){margin-left:6px}
+#index button[aria-current=true]{color:white;background:var(--blue);border-color:var(--blue);padding-left:10px;padding-right:10px}
+#index button[aria-current=true] i{color:white}
+.note,#saveState,#zoomlabel,#tip,#status,#foot{font-size:.95rem;color:var(--sub);line-height:1.75}
+aside .note{margin-top:18px}
+#chooser{display:none}
+main{--accent:var(--mint);scroll-margin-top:12px}
+main[data-level="1"]{--accent:var(--rose)}
+main[data-level="2"]{--accent:var(--sky)}
+#order{margin:-2px 0 7px}
+#order>div{justify-content:flex-start}
+#order .meta{font-size:.95rem;font-weight:700}
+#level{background:var(--accent);padding:4px 12px;margin-right:13px;letter-spacing:.05em}
+.duration{margin-left:.85em;display:inline-flex;align-items:center}
+.duration .glyph{width:1.1em;margin-right:.3em}
+#resumeTop{margin-left:.7em;padding:5px 10px;font-size:.95rem}
+#topic{font-size:2.15rem;font-size:clamp(1.65rem,2.7vw,2.32rem);letter-spacing:.015em;display:flex;align-items:baseline;line-height:1.38}
+#topic i{margin-right:.32em;font-size:1.18em}
+#goals{margin:6px 0 18px;font-size:1.07rem}
+#transport,#bar,#steps,#map,#strip,.duo{display:grid;align-items:stretch;grid-gap:10px}
+#transport{grid-template-columns:1.42fr 1fr 1fr minmax(96px,.66fr)}
+#transport>*{padding:10px 6px;font-size:1.05rem;min-height:54px;border-width:2px}
+#transport #play{font-size:1.12rem}
+.major,#next,#steps [aria-current=true],#mark[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.dark{color:white;background:var(--ink)}
+#speed{padding-left:12px;text-align:center}
+#status,#saveState{flex:1 1 12em;margin:5px 8px 5px 0}
+#quick,#larger{font-size:.95rem;border:0;background:transparent}
+#status.fallback,#warning{color:#9b1724;font-weight:700}
+#showVideo{margin:5px 0 10px;border:2px solid;background:var(--yellow)}
+#bar{border-block:1px solid var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;grid-template-columns:1fr minmax(120px,2fr) 1fr;align-items:center}
+#bar button{min-width:6.5em}
+#prev{justify-self:start}
+#next{justify-self:end}
+#now{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;font-size:1.04rem;font-weight:800}
+.segments{display:grid;grid-gap:5px;grid-template-columns:repeat(4,1fr);width:44%;margin-left:.8em}
+.segments i{height:7px;border:1px solid #676f7f;border-radius:1px}
+#now[data-at] i:first-child,#now[data-at="2"] i:nth-child(2),#now[data-at="3"] i:not(:last-child),#now[data-at="4"] i{background:var(--blue);border-color:var(--blue)}
+#focus{display:flex;align-items:center;line-height:1.5;font-size:1.34rem;margin:19px 0 12px}
+#focus:before{content:"";width:.4em;height:1.14em;flex:none;margin-right:.56em;background:var(--blue)}
+#map{grid-template-columns:1fr auto 1fr auto 1fr;grid-gap:10px;align-items:center;text-align:center;margin-bottom:14px;font-size:1.1rem;font-weight:800}
+#map span{background:#eaf0ff;padding:9px 3px;font-size:.94rem;align-self:stretch;font-weight:500}
+#map b{font-size:1.19em;color:#103694}
+#photo,#movie,#big{display:block;width:100%;padding:0}
+#photo{cursor:zoom-in;background:#f9f7ef;border:1px solid #737888;overflow:hidden}
+#pic{display:block;width:100%;height:auto;object-fit:contain;max-height:420px}
+#zoomlabel{display:block;text-align:center;margin:6px 0 0}
+#diagram{background:var(--ink);color:white;padding:22px;border-radius:6px}
+#diagram small{display:block;color:var(--yellow);font-size:.95rem;font-weight:bold}
+#diagram strong{display:block;font-size:1.25rem;margin:10px 0}
+.choice{display:flex;align-items:center;flex-wrap:wrap;margin:-4px}
+.choice>*{margin:4px}
+.choice em{background:white;color:var(--ink);font-weight:700;font-style:normal;border-radius:4px;padding:8px 12px}
+.choice em.ok{background:var(--mint)}
+.toggle{display:inline-block;width:32px;height:18px;border-radius:16px;padding:3px;background:#454f63;vertical-align:-3px;margin-right:6px}
+.toggle:before{content:"";display:block;background:white;width:12px;height:12px;border-radius:50%}
+#frame{margin-top:12px;text-align:right}
+#reader #frame[hidden]{display:block!important;opacity:0;pointer-events:none;position:absolute;width:2px;height:2px;overflow:hidden}
+#reader #frame[hidden] #larger{display:none}
+#movie{aspect-ratio:16/9;max-height:56vh;object-fit:contain;background:#faf8ee;border:1px solid var(--line)}
+#cue{font-size:1.16rem;line-height:1.8;margin:12px 0 8px;font-weight:700}
+#tip{background:#fff5b6;color:var(--ink);padding:12px 16px;border-left:5px solid}
+#tip:empty{display:none}
+#direct{margin:4px 0 10px}
+#steps{grid-template-columns:repeat(4,1fr)}
+#steps button{padding:7px 2px}
+#steps [aria-current=true]{text-decoration:underline;text-underline-offset:4px}
+#check{padding:20px;background:#f3f5fc;margin:22px 0 0;border-top:4px solid}
+#question{font-size:1.18rem;margin:6px 0 12px}
+.cap{font-weight:bold;color:#1435a4;letter-spacing:.12em}
+#answers button,#marks button{display:block;text-align:left;width:100%;margin:10px 0}
+#answers .right{background:#b0f4de;border:2px solid var(--ink);color:var(--ink)}
+#message,#after{margin:10px 0;font-weight:700}
+#after button{display:block;margin:14px 0}
+#strip{border-top:2px solid;padding-top:18px;margin:24px 0 10px;grid-template-columns:auto 1fr auto;align-items:center;text-align:center}
+#foot{border-top:2px solid var(--ink);padding:26px 0;color:var(--ink);background:#f0f2f6}
+#checkHere{display:block;margin-bottom:20px}
+details{border-top:1px solid #9499a6;margin-top:12px}
+summary{padding:10px 0;min-height:48px}
+details a{margin-right:14px}
+#legacy{padding:16px 0}
+#legacy h1{font-size:2rem}
+#legacy a{display:flex;border-bottom:1px solid var(--line)}
+#legacy:not([hidden])~header,#legacy:not([hidden])~#spread,#legacy:not([hidden])~#skip{display:none}
+dialog{color:var(--ink);background:var(--page);width:94%;max-width:620px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:2px solid;border-radius:9px;margin:auto}
+dialog::backdrop{background:rgba(10,17,39,.65)}
+body:has(dialog[open]){overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--yellow);border-bottom:2px solid}
+.head h2{font-size:1.32rem;line-height:1.45}
+.head button{flex:none;margin-left:6px}
+.pad,#zoomNote{padding:20px}
+.pad p:not(:empty),.pad h3,.pad>button,.pad select,.pad input:not([type=checkbox]),.duo{margin:0 0 14px}
+.pad h3{font-size:1.12rem;border-bottom:2px solid;padding-bottom:4px}
+.pad p:last-child{margin-bottom:0}
+.pad label,.pad input:not([type=checkbox]),.pad select{display:block;width:100%;font-weight:bold}
+#toggleRow{display:flex;align-items:center;min-height:44px;cursor:pointer}
+#toggleFilm{width:22px;height:22px;min-height:22px;margin-right:8px;accent-color:var(--blue)}
+.duo{grid-template-columns:1fr 1fr}
+#restore{margin:5px 0 16px}
+#enlarge{max-width:1250px}
+#pan{overflow:auto;max-height:65vh;scrollbar-color:#42495a #fff;scrollbar-width:auto}
+#pan:focus{outline-offset:-4px}
+#bigPhoto{min-width:1040px}
+@media(hover:hover){
+ button:enabled:hover,select:enabled:hover,#tools button:hover,#index button:hover{background:#ffef96;color:var(--ink);border-color:var(--ink)}
+ #reader .major:enabled:hover,#reader #next:enabled:hover,#index button[aria-current=true]:hover,.dark:enabled:hover{background:#101e68;color:white}
+ #quick:hover,#larger:hover,a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:3px}
+ #photo:hover{outline:3px solid var(--blue);outline-offset:1px}
+}
+@media(max-width:1140px){
+ #spread{grid-template-columns:32% minmax(0,1fr);column-gap:3%}
+ aside{padding-right:7%}
+ #brand p{letter-spacing:0;font-size:.95rem}
+ #mast{grid-template-columns:minmax(0,1fr) 27% auto}
+ #tools button{font-size:.89rem;padding:6px 10px}
+ #index h3{font-size:.95rem}
+ #transport{grid-gap:7px;grid-template-columns:1.28fr 1fr 1fr minmax(89px,.7fr)}
+ #transport>*{font-size:1rem}
+ #transport #play{font-size:1.02rem}
+ #speed{padding-left:5px}
+}
+@media(max-width:940px){
+ #mast{grid-template-columns:minmax(0,1fr) 25% auto;padding:18px 0}
+ #brand p{font-size:.88rem}
+ #spread{display:block;padding-top:18px}
+ main{max-width:800px;margin:auto}
+ aside{display:none}
+ #chooser{display:flex;align-items:center;margin-bottom:14px}
+ #chooser label{font-weight:800;flex:none;margin-right:12px}
+ #phone{flex:1;width:0;min-height:48px;padding:6px 8px}
+ #order{margin:0 0 8px}
+}
+@media(max-width:760px){
+ #mast{grid-template-columns:minmax(0,1fr) 31%;padding:14px 0}
+ #tools{grid-column:1/-1;display:flex;margin-top:12px}
+ #tools button{text-align:center;flex:1;padding:4px 5px;background:var(--page)}
+ #tools button+button{flex:1.18}
+ #portrait{width:72%;left:53%;max-width:156px;box-shadow:3px 3px;border-width:2px}
+ .rays{right:0}
+ #burst{width:42%;bottom:1%;left:-5%}
+ #burst span{font-size:1.68vw}
+ h1{font-size:8vw;margin-top:7px}
+ #edition{font-size:.8rem}
+ #brand p{display:none}
+ #spread{padding-top:14px}
+ #order .meta{font-size:.92rem}
+ #progress{display:none}
+ #transport{grid-template-columns:1fr 1fr;grid-gap:9px}
+ #transport>*{min-height:48px}
+ #speed{padding-left:15px}
+ #strip{grid-template-columns:1fr 1fr;grid-gap:8px}
+ #code{grid-column:1/-1;grid-row:1}
+ #map{grid-gap:5px}
+ #now{display:grid;justify-items:center;grid-gap:5px;font-size:1rem}
+ .segments{width:100%;margin:0;grid-gap:3px}
+ .segments i{height:5px}
+ #bar{grid-template-columns:1fr auto 1fr;grid-gap:7px}
+ #bar button{min-width:0;width:100%;max-width:115px;padding:6px 2px}
+ #check{padding:14px}
+ .head,.pad,#zoomNote{padding:14px}
+}
+@media(max-width:560px){
+ #mast{grid-template-columns:65% 35%;padding-top:13px}
+ #portrait{width:74%;border:2px solid}
+ #burst{width:45%;left:-4%;bottom:-6%}
+ #burst span{font-size:2vw}
+ .dots{inset:11% 1% 0;background-size:6px 6px}
+ #brand p{display:block;margin-top:5px;line-height:1.5;max-width:16em;font-size:.88rem}
+ #edition{font-size:.785rem;letter-spacing:.04em}
+ #edition i{width:1.3rem;margin:0 .45rem}
+ h1{font-size:7.7vw;font-size:max(7.7vw,1.625rem);margin:5px 0 0}
+ #tools{grid-gap:7px}
+ #tools button{font-size:.9rem;border-width:1.5px}
+ #tools .glyph{margin-right:.24em}
+ #chooser label{font-size:.94rem;margin-right:8px}
+ #chooser{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+ #phone{font-size:1rem;min-height:44px;padding:5px}
+ #order .meta,#resumeTop{font-size:.9rem}
+ #resumeTop{margin:0;padding:6px 7px}
+ #level{padding:4px 7px;margin-right:9px}
+ #order .glyph{display:none}
+ .duration{margin-left:.55em}
+ #topic{font-size:1.52rem}
+ #goals{font-size:1rem;margin:5px 0 14px}
+ #soundLine{padding:4px 0}
+ #status{margin-right:6px;flex-basis:9em;font-size:.94rem}
+ #quick{font-size:.9rem}
+ #focus{font-size:1.2rem;margin:14px 0 8px}
+ #map{font-size:.95rem;grid-gap:2px;grid-template-columns:1.2fr auto 1fr auto 1fr}
+ #map span{font-size:.9rem}
+ #map b{font-size:1.08em}
+ #cue{font-size:1.08rem}
+ #steps{grid-gap:6px;font-size:.94rem}
+ #steps button{padding:7px 1px}
+ #strip button{font-size:.95rem;padding:7px 4px}
+ #diagram{padding:15px}
+ .head h2{font-size:1.1rem}
+ #saveRow{display:block}
+ #saveFast{width:100%}
+}
+@media(max-width:370px){
+ #tools button{font-size:.875rem}
+ #tools .glyph,#chooser .glyph{display:none}
+ #order .meta,#resumeTop{font-size:.875rem}
+ #level{margin-right:6px}
+ #chooser label{margin-right:6px}
+ #topic{font-size:1.33rem}
+ #map span{font-size:.875rem}
+}
+@media(max-width:330px){
+ #chooser{display:block}
+ #chooser label{display:block;margin-bottom:4px}
+ #phone{width:100%}
+ #status{flex-basis:100%;margin-bottom:0}
+ #map{grid-template-columns:1fr auto 1fr auto 1fr}
+ #settings .glyph{display:none}
+ #transport #play{font-size:1rem}
+}
+@media(max-width:250px){
+ #mast,#tools,#transport,#steps,#bar,#strip,#map{display:block}
+ #tools button,#transport>*,#steps button,#bar button,#strip button,#map span{display:block;width:100%;margin:6px auto}
+ .jacket{display:none}
+}
+@media(max-height:460px){
+ dialog{max-height:96vh;max-height:96dvh}
+ .head{padding:6px 12px}
+}
+@media(prefers-contrast:more){
+ :root{--ink:#000;--sub:#121212;--line:#303030;--blue:#002897;--page:white}
+ #map span,#tip,#foot{color:black}
+ button,input,select{border-width:2px}
+}
+@media(forced-colors:active){
+ button,select,input,#index button{border:2px solid ButtonText}
+ #index button[aria-current=true],#steps [aria-current=true],#tools button[aria-pressed=true]{border:3px solid Highlight;text-decoration:underline}
+ :focus{outline:3px solid Highlight}
+ .segments i{border:1px solid CanvasText}
+ .dots,.rays{display:none}
+ #burst span{background:Canvas}
+}
+@media print{
+ #tools,#chooser,#transport,#saveRow,#soundLine,#strip,#steps,#next,#prev,#checkHere,aside,.jacket{display:none}
+ #spread,#mast{display:block}
+ #map span,#tip{border:1px solid}
+}
 
-#frame{margin-top:8px;text-align:right}#reader #frame[hidden]{display:block!important;opacity:0;pointer-events:none;position:absolute;width:2px;height:2px;overflow:hidden}#reader #frame[hidden] #larger{display:none}#reader #movie{display:block;width:100%;aspect-ratio:16/9;max-height:56vh;object-fit:contain;background:#fbf8ee;border:1px solid var(--rule)}#reader #larger{font-size:13px;text-decoration:underline;border:none;padding:3px 2px;min-height:44px;color:var(--green)}#reader #toggleRow{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#reader #toggleFilm{width:20px;min-height:20px;height:20px;accent-color:var(--green)}#reader #frame:not([hidden])+#cue{font-size:17px;margin-top:0}#reader #trialAnswers[hidden]{display:none!important}
- #direct,.hearLink,#legacy a,#directHelp{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:bold}
- .hearLink{margin-left:8px}
- #legacy{padding:24px 16px}#legacy a{display:flex;border-bottom:1px solid var(--rule)}
- #legacy:not([hidden])~header,#legacy:not([hidden])~#spread{display:none}
- @supports not (width:min(90vw,500px)){
- #reader dialog{max-height:90vh;width:94%;overflow:auto}
- #reader #cover{margin-right:8px}
- #reader #pin{margin-left:5px}
- #reader #brand h1{font-size:21px}
- #reader #topic{font-size:20px}
- #reader #focus{font-size:18px}
- #reader #quick{min-width:90px}
- #reader #phone{margin-bottom:8px}
- #reader #soundLine{justify-content:space-between}
- #reader #trialPlay{margin-right:6px}
- #reader button{word-break:normal}
- }
- #reader #showVideo{border:0;border-block:1px solid var(--rule);text-align:left;background:transparent;color:var(--green);font-size:14px;width:100%;text-decoration:underline;padding:5px 0}
- #reader #showVideo:hover{background:#ffefc4}
- #reader #quick{white-space:nowrap}
- #reader #direct,#reader .hearLink{cursor:pointer}
- #reader #soundLine #status{min-width:0}
- </style>
-<section id="legacy"><h1>Claude 設定読本</h1><p>音声付き動画を直接開けます。続きから再開するには、最新の Safari や Chrome でこのページを開いてください。</p><a href="narrated/1.mp4">第1話　文字を大きくする ↗</a><a href="narrated/2.mp4">第2話　日本語で音声入力する ↗</a><a href="narrated/3.mp4">第3話　利用枠と追加費用を確認する ↗</a><a href="narrated/4.mp4">第4話　いつもの指示を覚えてもらう ↗</a><a href="narrated/5.mp4">第5話　Gmail などの連携を確認する ↗</a><a href="narrated/6.mp4">第6話　朝のタスクの通知を見直す ↗</a><a href="narrated/7.mp4">第7話　ブラウザ操作の許可を絞る ↗</a><a href="narrated/8.mp4">第8話　スマホで作業を引き継ぐ ↗</a><a href="narrated/9.mp4">第9話　並行作業と権限を管理する ↗</a></section><header><img id="cover" alt="歯車を載せたClawd"><div id="brand"><h1>Claude 設定読本</h1><div id="edition">Windows版・非公式　全9話／36手順</div></div><div id="slip">FIELD NOTES　08<br><span>2026.12.24　改訂版</span></div><button id="pin" class="clean">ホーム画面に追加</button></header><p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
+</style></head><body><div lang="ja" id="reader">
+<section id="legacy"><h1>Claude 設定読本</h1><p>音声付き動画を直接開けます。続きから再開するには、最新の Safari や Chrome でこのページを開いてください。</p><a href="narrated/1.mp4">第1話　文字を大きくする ↗</a><a href="narrated/2.mp4">第2話　日本語で音声入力する ↗</a><a href="narrated/3.mp4">第3話　利用枠と追加費用を確認する ↗</a><a href="narrated/4.mp4">第4話　いつもの指示を覚えてもらう ↗</a><a href="narrated/5.mp4">第5話　Gmail などの連携を確認する ↗</a><a href="narrated/6.mp4">第6話　朝のタスクの通知を見直す ↗</a><a href="narrated/7.mp4">第7話　ブラウザ操作の許可を絞る ↗</a><a href="narrated/8.mp4">第8話　スマホで作業を引き継ぐ ↗</a><a href="narrated/9.mp4">第9話　並行作業と権限を管理する ↗</a></section><a href="#lesson" id="skip">レッスン本文へ移動</a>
+<span id="announce" role="status" class="sr"></span>
+<header>
+<div id="mast">
+ <div id="brand">
+  <div id="edition"><span lang="en">WINDOWS</span> 版 <i></i> 非公式ガイド</div>
+  <h1><span lang="en">Claude</span> <b>設定読本</b></h1>
+  <p>音声と画面で学ぶ、<wbr>はじめての設定から仕事の活用まで。</p>
+ </div>
+ <div class="jacket">
+   <div class="dots"></div>
+   <div id="portrait"><img id="cover" alt="歯車のキーを頭にのせたClawd" width="512" height="512"></div>
+   <svg class="rays" viewBox="0 0 72 80" aria-hidden="true"><path d="M5 46 23 2 35 9 10 49ZM22 55 60 25 68 38 26 59ZM31 68 71 64 69 77 31 73Z" fill="currentColor"/></svg>
+   <div id="burst"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#ff85c6" stroke="currentColor" stroke-width="2.1" d="M60 3 71 16 89 10 92 27 110 31 105 49 117 60 104 71 110 89 92 92 89 110 71 104 60 117 49 104 31 110 28 92 10 89 16 71 3 60 16 49 10 31 28 27 31 10 49 16Z"/></svg><span>全<b>9</b>話</span></div>
+ </div>
+ <div id="tools">
+  <button id="fontSize" aria-pressed="false">文字を大きく</button>
+  <button id="pin" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-9 10 9M5 9v12h14V9M12 11v6M9 14h6"/></svg>ホーム画面に追加</button>
+ </div>
+</div>
+</header>
+
+<p id="switch" hidden><a id="full" href="https://michiyosi.github.io/claude-guide-jp-2026/" target="_blank" rel="noopener noreferrer">自動保存版を開く ↗</a><span>同じブラウザで続きから</span></p>
 <div id="resumeBanner" hidden><b id="returnText"></b><button id="returnLast">続きから</button></div>
 <div id="spread">
-<aside><div class="cap">目次　／　全9話</div><div id="index"></div><div id="bookStats"></div><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
-<main>
-<div id="order"><span id="lessonInfo"></span><div><span id="progress" class="cap"></span><button class="clean" id="resumeTop">続きから</button></div></div>
-<select id="phone" aria-label="レッスンを選択"></select><h2 id="topic"></h2>
+<aside aria-labelledby="contents"><nav aria-labelledby="contents"><div class="toc"><h2 id="contents"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>目次</h2><span id="bookStats"></span></div><div id="index"></div></nav><p class="note">スマホでこのページを見ながら、WindowsのClaudeで試せます。写真や図を押しても実際の設定は変わりません。</p></aside>
+<main id="lesson" aria-labelledby="topic" tabindex="-1"><div id="chooser"><label for="phone"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>目次</label><select id="phone" aria-label="目次　レッスンを選択"></select></div>
+<div id="order"><div class="meta"><span id="level"></span><span id="lessonInfo"></span><span class="duration"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="duration"></span></span></div><div><span id="progress" class="cap"></span><button class="clean" id="resumeTop" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6M12 8v5l3 1"/></svg>続きから</button></div></div>
+<h2 id="topic" tabindex="-1"></h2>
 <p id="goals"></p>
-<div id="transport"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings">声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
-<div id="soundLine"><p role="status" id="status">「音声を聞く」を押すと、この回の最後まで再生します。</p><button id="quick">音が出ない？</button></div>
-<button id="showVideo" hidden>静止画で表示中　▶ 動画を表示する</button><div id="bar"><button id="prev">‹ 戻る</button><span id="pos"></span><button id="next">次へ ›</button></div>
-<h2 id="focus" tabindex="-1"></h2>
+<div id="transport" role="group" aria-label="音声と字幕の再生"><button class="major" id="play">▶ 音声を聞く</button><button id="captions">字幕で進む</button><button id="settings" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.4-2.3 1.3L4.7 5 2.5 9l1.8 1.8v2.5L2.5 15l2.2 4 2.4-.7 2.3 1.3L10 22h4l.6-2.4 2.3-1.3 2.4.7 2.2-4-1.8-1.7v-2.5L21.5 9l-2.2-4-2.4.7-2.3-1.3L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg>声の設定</button><select id="speed" aria-label="再生速度"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option></select></div>
+<div id="soundLine"><p role="status" id="status">「音声を聞く」を押すと、この回の最後まで再生します。</p><button id="quick" aria-haspopup="dialog">音が出ない？</button></div>
+<button id="showVideo" hidden>静止画で表示中　▶ 動画を表示する</button><div id="bar" role="group" aria-label="手順の移動"><button id="prev">‹ 戻る</button><div id="now"><span id="pos"></span><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><button id="next">次へ ›</button></div>
+<h3 id="focus" tabindex="-1"></h3>
 <div id="map" hidden><span>左のメニュー<br><b>左下の名前</b></span>→<span>歯車の<br><b>設定</b></span>→<span>左側の<br><b>外観</b></span></div>
 <div id="still"><div id="diagram" hidden></div>
-<button id="photo" aria-label="画面写真を拡大する"><img id="pic" alt=""></button>
+<button id="photo" aria-haspopup="dialog" aria-label="画面写真を拡大する" aria-describedby="focus zoomlabel"><img id="pic" alt=""></button>
 <span id="zoomlabel">画面例　／　写真を押すと拡大</span>
 </div><div id="frame" hidden><video id="movie" aria-hidden="true" tabindex="-1" playsinline muted preload="none" aria-label="設定の手順を示す字幕付き動画"></video><button id="larger" class="clean">止めて画面例を見る</button></div><p id="cue"></p><p id="tip"></p>
-<a id="direct" target="_blank" rel="noopener noreferrer"></a><div id="steps" aria-label="手順を選択"></div>
-<section id="check" hidden><div class="cap">この回の確認　／　1問</div><h3 id="question"></h3><div id="answers"></div><p id="message" role="status"></p><p id="after"></p><button id="finish" class="dark" hidden>確認して完了</button></section>
-<div id="strip"><button id="mark">☆ しおり</button><b id="code"></b><button id="resume">番号で再開</button></div>
-<div id="saveRow"><p id="saveState" role="status"></p><button class="dark" id="saveFast">記録を保存</button></div>
+<a id="direct" target="_blank" rel="noopener noreferrer"></a><div id="steps" role="group" aria-label="手順を選択"></div>
+<section id="check" hidden><div class="cap">確認問題</div><h3 id="question"></h3><div id="answers"></div><p id="message" role="status"></p><p id="after"></p><button id="finish" class="dark" hidden>確認して完了</button></section>
+<div id="strip"><button id="mark">☆ しおり</button><b id="code"></b><button id="resume" aria-haspopup="dialog">番号で再開</button></div>
+<div id="saveRow"><p id="saveState" role="status"></p><button class="dark" id="saveFast" aria-haspopup="dialog">記録を保存</button></div>
 </main></div>
-<div id="foot"><button class="clean" id="checkHere">この端末で動作チェック</button><b>Windows版 Claude の非公式ガイド</b>　画面撮影 2026年12月23日 ／ 改訂 12月24日<br>スマホで見ながらPCで試せます。この教材から設定の変更や購入はできません。プラン、組織の管理設定、アプリの版により項目や名称が異なります。
+<footer id="foot"><div class="footInner"><button class="clean" id="checkHere" aria-haspopup="dialog">この端末で動作チェック</button><b>Windows版 Claude の非公式ガイド</b>　画面撮影 2026年12月23日 ／ 改訂 12月24日<br>スマホで見ながらPCで試せます。この教材から設定の変更や購入はできません。プラン、組織の管理設定、アプリの版により項目や名称が異なります。
 <details><summary>使い方・音が出ないとき</summary>標準の声は全9話共通です。秒数は通常の速さで動画を見た場合の目安です。静止画のときは「動画を表示する」で切り替えられます。動画だけを開く場合は、動画プレーヤーの再生ボタンを押してください。別画面で見た分は自動保存されません。通信が遅いときや端末で動きを減らす設定をしているときは画面例で学べます。<br>手順の移動だけでは音は出ません。「音声を聞く」または「字幕で進む」を押すと、この回の最後まで自動で進みます。途中で止めた場合は、その手順の先頭から再生できます。<br>音が出ない場合は、端末の音量・出力先を確認し、「声の設定」で別の声を選んで再生してください。アプリ内でうまくいかない場合は Safari や Chrome でもお試しください。</details>
 <details><summary>公式ヘルプ・変更点・不具合の連絡方法</summary>
 <a href="https://support.claude.com/ja/" target="_blank" rel="noopener noreferrer">Claude ヘルプ</a>
 <a href="https://support.claude.com/ja/articles/12429409" target="_blank" rel="noopener noreferrer">使用クレジット</a>
 <a href="https://code.claude.com/docs/ja/remote-control" target="_blank" rel="noopener noreferrer">スマホへの引き継ぎ</a>
 <a href="https://code.claude.com/docs/ja/desktop" target="_blank" rel="noopener noreferrer">Codeの権限</a>
-<p>12月24日　全9話に日本語ナレーションを収録。スマホでの試聴と、記録ファイルからの再開に対応しました。</p>
+<p>12月24日　文字を大きく表示する機能を追加。目次、再生ボタン、現在の手順を見分けやすくしました。</p><p>12月24日　全9話に日本語ナレーションを収録。スマホでの試聴と、記録ファイルからの再開に対応しました。</p>
 <p>教材の誤りに気づいたら、配布者に、再開番号・端末名・困った点をお知らせください。個人情報や実際の会話内容は不要です。</p></details>
-</div>
+</div></footer>
 <dialog id="deviceCheck" aria-labelledby="devTitle"><div class="head"><h2 id="devTitle">この端末で動作チェック</h2><button>閉じる</button></div><div class="pad">
 <h3>1　声を聞いてみる</h3>
 <p id="trialAudio"></p><button id="trialPlay" class="major">▶ 音声を試す</button><a class="hearLink" href="narrated/check.m4a" id="sampleDirect" target="_blank" rel="noopener noreferrer">試聴用の音声を直接開く ↗</a>
 <p id="trialStatus" role="status"></p><div id="trialAnswers" class="duo" hidden><button id="trialYes" class="dark">聞こえた</button><button id="trialNo">聞こえない</button></div>
-<button class="clean" id="testSettings">声の設定を開く</button>
+<button class="clean" id="testSettings" aria-haspopup="dialog">声の設定を開く</button>
 <h3>2　続きから開けるか</h3>
 <p id="trialSave" role="status"></p>
 <button id="reloadTest">再読み込みして確認</button><a id="trialExtra" target="_blank" rel="noopener noreferrer" hidden>自動保存版で確認する ↗</a>
@@ -83,15 +381,15 @@
 <p class="note">チェックの結果はこのブラウザでのみ使います。学習済みの回としおりには影響しません。</p>
 </div></dialog>
 
-<dialog id="sound" aria-labelledby="vhead"><div class="head"><h2 id="vhead">音声の設定・音が出ないとき</h2><button>閉じる</button></div><div class="pad"><p><b>① 画面と音量を確認</b><br>このページを手前に表示し、タブがミュートになっていないか確認します。メディアの音量とイヤホンの接続も確認してください。</p><p><b>② 声を選んで聞き直す</b><br><a id="directHelp" target="_blank" rel="noopener noreferrer">音声付き動画を別画面で開く ↗</a><br>別画面の進み具合は保存されません。</p><label id="toggleRow"><input id="toggleFilm" type="checkbox"> 操作動画も表示する</label><label for="voices">日本語の声</label><select id="voices"></select><p>標準は動画に収録した Microsoft Ayumi の声です。端末で読み上げる場合は「おまかせ」や一覧の声を選びます。オンラインの声や自動選択では、教材の文が外部サービスに送られる場合があります。</p><p>選べる声は端末によって異なります。「おまかせ」では声を変えて再試行し、再生できないときは今の手順を字幕で表示します。</p><button class="major" id="replay">▶ 聞き直す</button> <button id="useText">字幕に切り替える</button><button class="clean" id="checkHere2">この端末で動作チェック</button></div></dialog>
-<dialog id="help" aria-labelledby="phead"><div class="head"><h2 id="phead">ホーム画面に追加</h2><button>閉じる</button></div><div class="pad"><h3>iPhone・iPad</h3><p>Safariで開き、共有ボタンを押します。見当たらない場合はページメニューから「共有」を選びます。</p><p>一覧を下に送り「ホーム画面に追加」→「追加」。項目がなければ「アクションを編集」を確認してください。</p><h3>Android</h3><p>Chrome右上の「︙」を押し、「ホーム画面に追加」または「インストールしてショートカットを作成」を選びます。「ショートカットを作成」が出たら選び、「追加」で登録します。</p><h3>登録のあとに</h3><p>「Claude設定読本」または「Claude読本」のアイコンから開きます。アプリ内ブラウザで開いているときはSafariやChromeに切り替えてください。別のブラウザやウェブアプリに移る前は「記録を保存」で進み具合を残せます。</p><button class="clean" id="checkHere3">この端末で動作チェック</button>
+<dialog id="sound" aria-labelledby="vhead"><div class="head"><h2 id="vhead">音声の設定・音が出ないとき</h2><button>閉じる</button></div><div class="pad"><p><b>① 画面と音量を確認</b><br>このページを手前に表示し、タブがミュートになっていないか確認します。メディアの音量とイヤホンの接続も確認してください。</p><p><b>② 声を選んで聞き直す</b><br><a id="directHelp" target="_blank" rel="noopener noreferrer">音声付き動画を別画面で開く ↗</a><br>別画面の進み具合は保存されません。</p><label id="toggleRow"><input id="toggleFilm" type="checkbox"> 操作動画も表示する</label><label for="voices">日本語の声</label><select id="voices"></select><p>標準は動画に収録した Microsoft Ayumi の声です。端末で読み上げる場合は「おまかせ」や一覧の声を選びます。オンラインの声や自動選択では、教材の文が外部サービスに送られる場合があります。</p><p>選べる声は端末によって異なります。「おまかせ」では声を変えて再試行し、再生できないときは今の手順を字幕で表示します。</p><button class="major" id="replay">▶ 聞き直す</button> <button id="useText">字幕に切り替える</button><button class="clean" id="checkHere2" aria-haspopup="dialog">この端末で動作チェック</button></div></dialog>
+<dialog id="help" aria-labelledby="phead"><div class="head"><h2 id="phead">ホーム画面に追加</h2><button>閉じる</button></div><div class="pad"><h3>iPhone・iPad</h3><p>Safariで開き、共有ボタンを押します。見当たらない場合はページメニューから「共有」を選びます。</p><p>一覧を下に送り「ホーム画面に追加」→「追加」。項目がなければ「アクションを編集」を確認してください。</p><h3>Android</h3><p>Chrome右上の「︙」を押し、「ホーム画面に追加」または「インストールしてショートカットを作成」を選びます。「ショートカットを作成」が出たら選び、「追加」で登録します。</p><h3>登録のあとに</h3><p>「Claude設定読本」または「Claude読本」のアイコンから開きます。アプリ内ブラウザで開いているときはSafariやChromeに切り替えてください。別のブラウザやウェブアプリに移る前は「記録を保存」で進み具合を残せます。</p><button class="clean" id="checkHere3" aria-haspopup="dialog">この端末で動作チェック</button>
 </div></dialog>
 <dialog id="numbers" aria-labelledby="nhead"><div class="head"><h2 id="nhead">続きから読む</h2><button>閉じる</button></div><div class="pad">
-<p id="introSave">記録ファイルを選ぶか、メモした番号を入力してください。しおりと完了した回は今の記録に追加されます。</p><button id="fileOpen">保存したファイルを開く</button><input type="file" hidden id="fileRead" accept=".txt,text/plain"><form id="restore"><label for="entry"><b>再開番号または保存した記録</b></label><input id="entry" type="text" inputmode="text" enterkeyhint="go" maxlength="240" placeholder="例　23" autocomplete="off"><button class="major" type="submit">開く</button></form>
+<p id="introSave">記録ファイルを選ぶか、メモした番号を入力してください。しおりと完了した回は今の記録に追加されます。</p><button id="fileOpen">保存したファイルを開く</button><input type="file" hidden id="fileRead" accept=".txt,text/plain"><form id="restore"><label for="entry"><b>再開番号または保存した記録</b></label><input id="entry" aria-describedby="warning" type="text" inputmode="text" enterkeyhint="go" maxlength="240" placeholder="例　23" autocomplete="off"><button class="major" type="submit">開く</button></form>
 <p id="warning" role="alert"></p><p>例　23 は第2話の手順3です。複数の番号を空白で区切って入れると、まとめてしおりに登録できます。</p>
 <h3>次回のために記録を残す</h3><p>今の手順、しおり、完了した回をファイルに保存できます。正解済みで未完了の回も含みます。保存先は端末によって異なります。ファイルが見つからない場合は下の記録をメモにコピーしてください。先頭の2桁が今の手順です。</p>
 <button id="saveFile">記録をファイルに保存</button><input readonly id="backup" aria-label="保存用の記録"><button id="copy" class="dark">記録をコピー</button><p id="copyNotice" role="status"></p><div id="marks"></div></div></dialog>
-<dialog id="enlarge" aria-labelledby="zhead"><div class="head"><h2 id="zhead">画面写真の拡大</h2><button>閉じる</button></div><div id="pan" tabindex="0"><div id="bigPhoto"><img id="big" alt=""></div></div><p id="zoomNote"></p></dialog>
+<dialog id="enlarge" aria-labelledby="zhead"><div class="head"><h2 id="zhead">画面写真の拡大</h2><button>閉じる</button></div><div id="pan" role="region" aria-label="拡大した画面写真。左右にスクロールできます" tabindex="0"><div id="bigPhoto"><img id="big" alt=""></div></div><p id="zoomNote"></p></dialog>
 <script>
 (function readerInit(seed){
 'use strict';
@@ -158,19 +456,19 @@ window.addEventListener('storage',e=>{
 function node(parent,tag,text,click){const e=document.createElement(tag);e.textContent=text;if(click)e.onclick=click;parent.append(e);return e}
 const selected=(b,yes)=>b.setAttribute('aria-current',String(yes));
 const rows=[],ticks=[],stepBtns=[];
-$('cover').src=src(0);
+$('cover').src='icon-512.png';
 data.forEach((l,i)=>{
- if(i%3===0)node($('index'),'h3',names[group(i)]+'　'+groups[group(i)]);
- const b=node($('index'),'button','',()=>go(4*i));node(b,'i','0'+(i+1));b.append(l[0]);ticks.push(node(b,'span',''));rows.push(b);
+ if(i%3===0){const label=node($('index'),'h3','');node(label,'strong',names[group(i)]);node(label,'span',groups[group(i)])}
+ const b=node($('index'),'button','',()=>go(4*i));node(b,'i','0'+(i+1));node(b,'b',l[0]);ticks.push(node(b,'span',''));rows.push(b);
  if(i%3===0){const opt=node($('phone'),'optgroup','');opt.label=names[group(i)]+'　'+groups[group(i)]} $('phone').lastElementChild.append(new Option('',String(i)));
 });
 for(let j=0;j<4;j++)stepBtns.push(node($('steps'),'button','手順 '+(j+1),()=>go(p-p%4+j)));
 function refresh(){
  const k=Math.floor(p/4);
- rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?'✓':'';$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
+ rows.forEach((b,i)=>{selected(b,i===k);const yes=done.includes(i);ticks[i].textContent=yes?'済':(i===k?'▶':'');ticks[i].setAttribute('aria-hidden','true');b.setAttribute('aria-label','0'+(i+1)+' '+data[i][0]+(yes?' 完了済み':''));$('phone').options[i].text=(yes?'✓ ':'')+'0'+(i+1)+' '+data[i][0]});
  $('phone').value=String(k);$('progress').textContent=done.length+' / 9 完了';$('bookStats').textContent='学習済み　'+done.length+' / 9 話';
- $('lessonInfo').textContent=names[group(k)]+'　全4手順・動画 '+Math.round(cuts[k][4])+'秒';
- const on=marks.includes(p);$('mark').textContent=on?'★ 外す':'☆ しおり';$('mark').setAttribute('aria-label',on?'しおりを外す':'しおりを付ける');$('mark').setAttribute('aria-pressed',String(on));
+ $('level').textContent=names[group(k)];$('lesson').setAttribute('data-level',String(group(k)));$('lessonInfo').textContent='全4手順';$('duration').textContent='動画 '+Math.round(cuts[k][4])+'秒';
+ const on=marks.includes(p);$('mark').textContent=on?'★ しおりを外す':'☆ しおり';$('mark').setAttribute('aria-label',$('mark').textContent+(on?'':'を付ける'));$('mark').setAttribute('aria-pressed',String(on));
  $('code').textContent='再開番号 '+id(p);
  saveLabel();
 }
@@ -196,7 +494,7 @@ function test(i){
  a[3].forEach((txt,j)=>{const b=node($('answers'),'button',(j?'B　':'A　')+txt,()=>{
  if(j===a[4]){flag('pass',i,true);keep();refresh();test(i);$('finish').focus({preventScroll:true});$('finish').scrollIntoView({block:'nearest'})}
  else{$('message').textContent='もう一度考えてみましょう。'+a[5]}
- });b.disabled=pass;if(pass&&j===a[4]){b.style.opacity=1;b.style.background='#d4eddf'}});
+ });b.disabled=pass;if(pass&&j===a[4]){b.className='right';b.textContent+='　✓ 正解'}});
 if(complete){
  $('after').textContent=done.length===9?'全9話を確認できました。おつかれさまでした。':'第'+(i+1)+'話を完了しました。';
  const next=i<8?i+1:data.findIndex((_,n)=>!done.includes(n));
@@ -212,8 +510,8 @@ if(complete){
 }
 function show(q){
  if(!safe(q))return;p=q;directLink(q);const s=q%4,i=Math.floor(q/4),l=data[i];
- $('topic').textContent='0'+(i+1)+'　'+l[0];$('goals').textContent=goals[i];$('focus').textContent=id(q)==='82'?'スマホの「Code」で同じ作業を開く':l[6][s];$('cue').textContent=notes[q][0];$('tip').textContent=notes[q][1];draw(q);
- $('pos').textContent='第'+(i+1)+'話　'+(s+1)+' / 4';$('next').textContent=s===3?'次の話 ›':'次へ ›';$('prev').textContent=s===0&&q?'‹ 前の話':'‹ 戻る';$('prev').disabled=q===0;$('next').disabled=q===35;
+ clearAndAdd($('topic'));node($('topic'),'i','0'+(i+1));node($('topic'),'span',l[0]);$('topic').setAttribute('aria-label','第'+(i+1)+'話　'+l[0]);$('goals').textContent=goals[i];$('focus').textContent=id(q)==='82'?'スマホの「Code」で同じ作業を開く':l[6][s];$('cue').textContent=notes[q][0];$('tip').textContent=notes[q][1];draw(q);
+ $('pos').textContent='手順 '+(s+1)+' / 4';$('now').setAttribute('data-at',String(s+1));$('next').textContent=s===3?'次の話 ›':'次へ ›';$('prev').textContent=s===0&&q?'‹ 前の話':'‹ 戻る';$('prev').disabled=q===0;$('next').disabled=q===35;
  stepBtns.forEach((b,j)=>selected(b,j===s));$('check').hidden=s!==3;if(s===3)test(i);refresh()
 }
 function status(t,alert=false){$('status').classList.toggle('fallback',alert);$('status').textContent=t}
@@ -228,7 +526,7 @@ let recorded=haveMovie&&(!allowed||load('-sound7')!=='device');
 function directLink(q){
  const url=playbackSource(q>>2)+'#t='+cuts[q>>2][q%4];
  $('direct').href=url;$('direct').textContent='第'+((q>>2)+1)+'話を動画で開く ↗';
- $('direct').setAttribute('aria-label','第'+((q>>2)+1)+'話の手順'+(q%4+1)+'から音声付き動画を別画面で開く');
+ $('direct').setAttribute('aria-label',$('direct').textContent+'　手順'+(q%4+1)+'から別画面で音声付き再生');
  $('directHelp').href=url
 }
 $('direct').onclick=$('directHelp').onclick=()=>{if(mode)stop('動画を別画面で開きます。')};
@@ -341,9 +639,24 @@ function stop(t){
  $('play').textContent='▶ 音声を聞く';$('captions').textContent='字幕で進む';if(t)status(t)
 }
 function go(q,scroll=true){
+ const source=document.activeElement,old=p;
  if(!safe(q))return;
  stop(canHear?'停止中です。音声または字幕でここから進めます。':'このブラウザでは「字幕で進む」を押してください。');show(q);keep();$('resumeBanner').hidden=true;
- if(scroll&&document.querySelector('main').getBoundingClientRect().top<0)document.querySelector('main').scrollIntoView({block:'start'})
+ if(scroll&&source&&typeof HTMLElement!=='undefined'){
+ const change=(q>>2)!==(old>>2);
+ if(source===$('phone')){
+  $('announce').textContent=step(q)+'　'+data[q>>2][0];
+ }else if(!change&&(source===$('prev')||source===$('next'))&&!source.disabled){
+  $('announce').textContent=step(q)+'　'+$('focus').textContent;
+ }else if(stepBtns.includes(source)||source===$('next')||source===$('prev')){
+  if(change){$('topic').focus({preventScroll:true});$('lesson').scrollIntoView({block:'start'})}
+  else{$('focus').focus({preventScroll:true});$('bar').scrollIntoView({block:'start'})}
+ }else{
+  $('topic').focus({preventScroll:true});
+  if($('lesson').getBoundingClientRect().top<0||$('topic').getBoundingClientRect().bottom>window.innerHeight*.65)$('lesson').scrollIntoView({block:'start'})
+ }
+}else if(scroll&&document.querySelector('main').getBoundingClientRect().top<0)document.querySelector('main').scrollIntoView({block:'start'})
+
 }
 $('phone').onchange=()=>go(4*Number($('phone').value));$('prev').onclick=()=>go(p-1);$('next').onclick=()=>go(p+1);
 function choices(){
@@ -559,6 +872,21 @@ function onCheck(){
 }
 window.addEventListener('hashchange',()=>{if(location.hash==='#check'&&!diag.open&&!document.querySelector('dialog[open]'))onCheck()});
 onCheck();
+if(typeof HTMLElement!=='undefined'){
+ let bigText=load('-large')==='1';
+ function sizeText(){
+  document.documentElement.classList.toggle('large',bigText);
+  $('fontSize').setAttribute('aria-pressed',String(bigText));
+  $('fontSize').textContent=bigText?'標準に戻す':'文字を大きく';
+ }
+ sizeText();
+ $('fontSize').onclick=()=>{
+  bigText=!bigText;sizeText();put('-large',bigText?'1':'0');
+  $('announce').textContent=bigText?'このガイドの文字を大きくしました。':'標準の文字サイズに戻しました。';
+ };
+ $('skip').onclick=e=>{e.preventDefault();$('lesson').focus({preventScroll:true});$('lesson').scrollIntoView({block:'start'})};
+}
+
 $('legacy').hidden=true;
 
 })();
