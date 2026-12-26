@@ -1025,7 +1025,8 @@ function paintResult(k,notice){
  reactionId=k;copyAttempt++;
  reactions.forEach((el,j)=>el.setAttribute('aria-pressed',String(j===k)));
  $('reportBox').hidden=k<0;$('reportHelp').hidden=k<=0;
- $('reportPreview').textContent=k<0?'':'Claude設定読本　'+step(p)+'「'+$('focus').textContent+'」の結果は「'+results[k]+'」です。';
+ const reportPhrases=['手順どおりにできました。','同じ項目が見つかりませんでした。','次に何をすればよいか、わかりませんでした。'];
+ $('reportPreview').textContent=k<0?'':'Claude設定読本の'+step(p)+'（'+$('focus').textContent+'）で、'+reportPhrases[k];
  $('feedbackNote').textContent=k<0?'自分用のメモです。自動送信はありません。':'もう一度押すと解除できます。報告するときは下の文をコピーし、メッセージに貼り付けてください。';
  $('copyFeedback').textContent=notice||'';
 }
